@@ -1,0 +1,914 @@
+{
+  "actualizado": "25-08-2026",
+  "propiedades": [
+    {
+      "ref": "RR-01",
+      "nombre": "Casa Mistral",
+      "zona": {
+        "es": "Jávea · El Arenal",
+        "en": "Jávea · El Arenal",
+        "fr": "Jávea · El Arenal"
+      },
+      "zonaFiltro": "El Arenal",
+      "mapa": {
+        "lat": 38.7734,
+        "lon": 0.1894
+      },
+      "dorm": 2,
+      "banos": 1,
+      "capacidad": 4,
+      "m2": "90 m²",
+      "precioMes": "1.100 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "15ReoARa5w58CQX9jNMl8iKyYLRc_IiDy",
+        "1CcJrMRrDBkHrnsjoVxn5vqBB42EvOcaE",
+        "1gD5tuhZTZ2v5fZd7b7VP2OOciz9zTRm1",
+        "1FdnjQ8-5cSmhURz5Vb9mjOKozSkFxcCa",
+        "1lG0aJ6lkMioq5pkt0tITf11MpGnBqS0l",
+        "1Vu2V91FhNWZM_ZMUpswd3_0jcfbDwfUp",
+        "1UxL84pDFcZ-PwmIwjJZiU_rtkE7BYFdm",
+        "1r_ZBKBrE9nibgX6ndtAbp_zsTcXTwb6h"
+      ],
+      "alt": {
+        "es": "Terraza exterior de Casa Mistral, El Arenal",
+        "en": "Outdoor terrace at Casa Mistral, El Arenal",
+        "fr": "Terrasse extérieure de Casa Mistral, El Arenal"
+      },
+      "desc": {
+        "es": "Piso reformado en la Avenida de París, dentro del Arenal, con esa luz blanca y limpia que hace que las mañanas de invierno no se noten cortas. Salón, comedor y cocina se abren en una sola pieza, así que se vive en continuo. Orientación sur y terraza propia: desde noviembre el sol entra bajo y calienta la casa sola. Dos dormitorios sobrios y splits con bomba de calor en frío y en calor. Los servicios del Arenal —los que siguen abiertos en invierno— están a pie.",
+        "en": "A renovated flat on Avenida de París, inside El Arenal, with that clean white light that keeps winter mornings from feeling short. Living room, dining area and kitchen open into one another, so the space is genuinely lived in. South-facing with its own terrace: from November the low sun comes in and warms the place on its own. Two calm bedrooms and split units with a heat pump, for cooling and heating alike. Everything in El Arenal that stays open through winter is within walking distance.",
+        "fr": "Appartement rénové sur l’Avenida de París, au cœur de l’Arenal, avec cette lumière blanche et nette qui empêche les matins d’hiver de paraître courts. Séjour, salle à manger et cuisine communiquent d’un seul tenant. Exposition sud et terrasse privée : dès novembre, le soleil rasant entre et chauffe la maison tout seul. Deux chambres sobres et des splits à pompe à chaleur, pour le froid comme pour le chaud. Tous les commerces de l’Arenal ouverts l’hiver sont accessibles à pied."
+      },
+      "calefaccion": {
+        "es": "Split con bomba de calor",
+        "en": "Split unit with heat pump",
+        "fr": "Split avec pompe à chaleur"
+      },
+      "aire": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "wifi": {
+        "es": "Fibra",
+        "en": "Fibre",
+        "fr": "Fibre"
+      },
+      "parking": {
+        "es": "No incluido",
+        "en": "Not included",
+        "fr": "Non inclus"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "4 meses",
+        "en": "4 months",
+        "fr": "4 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "2ª planta exterior sin ascensor · Amueblado y cocina equipada · Terraza · Orientación sur",
+        "en": "2nd floor, outward-facing, no lift · Furnished with equipped kitchen · Terrace · South-facing",
+        "fr": "2e étage sur rue, sans ascenseur · Meublé, cuisine équipée · Terrasse · Exposition sud"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-02",
+      "nombre": "Arenal Breeze",
+      "zona": {
+        "es": "Jávea · El Arenal, primera línea",
+        "en": "Jávea · El Arenal, seafront",
+        "fr": "Jávea · El Arenal, front de mer"
+      },
+      "zonaFiltro": "El Arenal",
+      "mapa": {
+        "lat": 38.7734,
+        "lon": 0.1894
+      },
+      "dorm": 3,
+      "banos": 2,
+      "capacidad": 6,
+      "m2": "95 m²",
+      "precioMes": "1.500 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "1BZp_Loay69iftpqUDo6teCgztsSRdM-Z",
+        "1Uo7HDy8Jx4XDImoWRwy004N0K58P8an_",
+        "1JJW5GuPRQaCJwyw1XCP9B7LY6DyVtYxm",
+        "1qc4HCRGkI6AEw4sglgxxAeImXx14IBBJ",
+        "18tW2fqKbk0URRBv0alngvg58h2Fgkh9J",
+        "1YgUXbhG73Uiz0ziSapqDJnyzECsjcjYM",
+        "1Yy7vXFLayu0tdhMqIHBPZnwS1zQ6Ve8G",
+        "12YaZeWTIZVgsIinO5q_aMFv8hDH9xDA1"
+      ],
+      "alt": {
+        "es": "Piscina comunitaria de Arenal Breeze, primera línea del Arenal",
+        "en": "Communal pool at Arenal Breeze, on the Arenal seafront",
+        "fr": "Piscine commune d’Arenal Breeze, front de mer de l’Arenal"
+      },
+      "desc": {
+        "es": "Adosado de una sola planta en primera línea del Arenal, con jardín y piscina comunitarios. Al ser planta baja tiene una terraza privada grande y salida directa al jardín: espacio exterior y luz durante todo el año, que es justo lo que se echa de menos en invierno. Tres dormitorios —dos de matrimonio y uno con literas—, dos baños y cocina completa con dos neveras. Fibra de verdad para teletrabajar, aire acondicionado y parking privado. El paseo marítimo, los supermercados y los restaurantes abiertos todo el año se hacen andando.",
+        "en": "A single-storey terraced house on the Arenal seafront, with communal gardens and pool. Being on the ground floor it has a large private terrace and steps straight out into the garden: outdoor space and daylight all year, which is exactly what you miss in winter. Three bedrooms — two doubles and one with bunks — two bathrooms and a full kitchen with two fridges. Proper fibre for working from home, air conditioning and private parking. The promenade, the supermarkets and the restaurants that stay open all year are all on foot.",
+        "fr": "Maison mitoyenne de plain-pied en première ligne de l’Arenal, avec jardin et piscine communs. En rez-de-chaussée, elle dispose d’une grande terrasse privée et d’un accès direct au jardin : de l’espace extérieur et de la lumière toute l’année, précisément ce qui manque en hiver. Trois chambres — deux doubles et une avec lits superposés —, deux salles de bains et une cuisine complète avec deux réfrigérateurs. Vraie fibre pour le télétravail, climatisation et stationnement privé. La promenade, les supermarchés et les restaurants ouverts à l’année se font à pied."
+      },
+      "piscina": {
+        "es": "Comunitaria",
+        "en": "Communal",
+        "fr": "Commune"
+      },
+      "calefaccion": {
+        "es": "Central",
+        "en": "Central",
+        "fr": "Central"
+      },
+      "aire": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "wifi": {
+        "es": "Fibra",
+        "en": "Fibre",
+        "fr": "Fibre"
+      },
+      "trabajo": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "lavadora": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "parking": {
+        "es": "Plaza privada incluida",
+        "en": "Private space included",
+        "fr": "Place privée incluse"
+      },
+      "mascotas": {
+        "es": "No",
+        "en": "No",
+        "fr": "Non"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "6 meses",
+        "en": "6 months",
+        "fr": "6 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "Planta baja · Trastero · Orientación sur · Acceso exterior adaptado para movilidad reducida",
+        "en": "Ground floor · Storage room · South-facing · Step-free outdoor access",
+        "fr": "Plain-pied · Débarras · Exposition sud · Accès extérieur adapté"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-03",
+      "nombre": "Arena y Luz",
+      "zona": {
+        "es": "Jávea · El Arenal",
+        "en": "Jávea · El Arenal",
+        "fr": "Jávea · El Arenal"
+      },
+      "zonaFiltro": "El Arenal",
+      "mapa": {
+        "lat": 38.7734,
+        "lon": 0.1894
+      },
+      "dorm": 3,
+      "banos": 2,
+      "capacidad": 6,
+      "m2": "90 m²",
+      "precioMes": "1.700 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "1sRW7S2TQt8As5AK8QyATHaoAlLs5WnoJ",
+        "1Dp1K9Ejbsy0RuQFWqOYAupsCx9BqNLPD",
+        "1A9pTswMFbcA69Grwani70t-6DG23xAUj",
+        "1dhZCMMr5pI29dmXwslrAKiPaTbDPJxB0",
+        "1tssuASfGJUg3XZAQ2oOW5qEiiwEFwKlH",
+        "1Pl9OhSpLRTZQpPaDdcagg7jt_hAPMfvX",
+        "1w2bOS8cYube6WPDFy1-Qahln1t_YXbTk",
+        "1ibz9N9TtdfARwUI-He9jft7EmQVeF7AW"
+      ],
+      "alt": {
+        "es": "Arena y Luz, El Arenal",
+        "en": "Arena y Luz, El Arenal",
+        "fr": "Arena y Luz, El Arenal"
+      },
+      "desc": {
+        "es": "Apartamento reformado en la Avenida de París, a unos minutos andando de la playa del Arenal, con terraza privada y vistas al mar. Salón comedor amplio con cocina abierta y tres dormitorios: uno de matrimonio y dos con cama individual más cama nido, hasta seis personas. Piscina comunitaria con ducha exterior, parking privado, aire acondicionado y wifi de alta velocidad. Es la única de esta selección con estancia máxima de dos meses: encaja para una temporada corta, no para pasar el invierno entero. Se alquila solo a familias.",
+        "en": "A renovated apartment on Avenida de París, a few minutes’ walk from Arenal beach, with a private terrace and sea views. Large living-dining room with open kitchen and three bedrooms: one double and two with a single plus trundle bed, sleeping up to six. Communal pool with outdoor shower, private parking, air conditioning and high-speed Wi-Fi. It is the only home in this selection with a two-month maximum stay: it suits a short season rather than a whole winter. Families only.",
+        "fr": "Appartement rénové sur l’Avenida de París, à quelques minutes à pied de la plage de l’Arenal, avec terrasse privée et vue sur la mer. Grand séjour-salle à manger avec cuisine ouverte et trois chambres : une double et deux avec un lit simple et un lit gigogne, jusqu’à six personnes. Piscine commune avec douche extérieure, stationnement privé, climatisation et Wi-Fi haut débit. C’est le seul logement de cette sélection limité à deux mois : il convient à une courte saison, pas à un hiver entier. Location réservée aux familles."
+      },
+      "piscina": {
+        "es": "Comunitaria, con ducha exterior",
+        "en": "Communal, with outdoor shower",
+        "fr": "Commune, avec douche extérieure"
+      },
+      "calefaccion": {
+        "es": "Individual eléctrica",
+        "en": "Individual, electric",
+        "fr": "Individuel, électrique"
+      },
+      "aire": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "wifi": {
+        "es": "Sí, alta velocidad",
+        "en": "Yes, high speed",
+        "fr": "Oui, haut débit"
+      },
+      "parking": {
+        "es": "Plaza privada incluida",
+        "en": "Private space included",
+        "fr": "Place privée incluse"
+      },
+      "mascotas": {
+        "es": "No",
+        "en": "No",
+        "fr": "Non"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "11 noches",
+        "en": "11 nights",
+        "fr": "11 nuits"
+      },
+      "maximo": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "500 €",
+        "en": "€500",
+        "fr": "500 €"
+      },
+      "extra": {
+        "es": "2ª planta exterior con ascensor · Terraza privada con vistas al mar · Limpieza final incluida · Solo familias · No se permite fumar ni celebrar eventos",
+        "en": "2nd floor with lift · Private terrace with sea views · Final clean included · Families only · No smoking, no events",
+        "fr": "2e étage avec ascenseur · Terrasse privée vue mer · Ménage final inclus · Familles uniquement · Non-fumeur, sans événements"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-04",
+      "nombre": "La Ventana Azul",
+      "zona": {
+        "es": "Jávea · Segundo Montañar",
+        "en": "Jávea · Segundo Montañar",
+        "fr": "Jávea · Segundo Montañar"
+      },
+      "zonaFiltro": "El Arenal",
+      "mapa": {
+        "lat": 38.7686,
+        "lon": 0.1993
+      },
+      "dorm": 2,
+      "banos": 2,
+      "capacidad": 4,
+      "m2": "90 m²",
+      "precioMes": "1.400 €",
+      "meses": [
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "1T-va3eOWxU5aXyk8d0tiiU4XYnNswQI9",
+        "10K2KAt7FmqqihYyQvtXA0pgPB_EsiSo2",
+        "1_cyy-POQH8Q1Tg8vF5s8Qy7MmsUxRW_K",
+        "1Ms4zycG9z0o8kj1ZIl8EEPfmDqtBITTa",
+        "1ASgVJ_Otg2abwh0SDi6dsPSHm8Tq5Nqa",
+        "1V1MBajD9XyVIXJHZqw1cYiaj9MX9wAIy",
+        "1dL7xtYKbgiBripr-iLTRIZDcpAr9XLFK",
+        "1ndGCQUKVuukzm4GpB-RTpG7bss4q--IL"
+      ],
+      "alt": {
+        "es": "Salón comedor luminoso de La Ventana Azul",
+        "en": "Bright living and dining room at La Ventana Azul",
+        "fr": "Séjour lumineux de La Ventana Azul"
+      },
+      "desc": {
+        "es": "Piso luminoso en la avenida de Ultramar, en el Segundo Montañar, con el mar cruzando la calle. Dos dormitorios y dos baños, tercera planta exterior con ascensor y terraza orientada al este: la luz entra a primera hora, y eso en enero se agradece. La urbanización tiene piscina, pista de tenis y gimnasio, y el garaje va incluido en el precio. Cocina equipada, lavadora en la galería y calefacción eléctrica individual. Para pasar el invierno junto al mar sin depender del coche, es de las opciones más cómodas de la selección.",
+        "en": "A bright flat on Avenida de Ultramar, in Segundo Montañar, with the sea just across the road. Two bedrooms and two bathrooms, third floor with lift, and an east-facing terrace: the light arrives first thing, which counts for a lot in January. The development has a pool, a tennis court and a gym, and the garage is included in the price. Equipped kitchen, washing machine in the utility area and individual electric heating. For wintering by the sea without relying on a car, this is one of the easiest homes here.",
+        "fr": "Appartement lumineux sur l’Avenida de Ultramar, au Segundo Montañar, la mer de l’autre côté de la rue. Deux chambres et deux salles de bains, troisième étage avec ascenseur et terrasse exposée à l’est : la lumière arrive tôt, ce qui compte beaucoup en janvier. La résidence dispose d’une piscine, d’un court de tennis et d’une salle de sport, et le garage est compris dans le prix. Cuisine équipée, lave-linge en buanderie et chauffage électrique individuel. Pour passer l’hiver au bord de la mer sans dépendre de la voiture, c’est l’un des logements les plus pratiques de la sélection."
+      },
+      "piscina": {
+        "es": "Comunitaria",
+        "en": "Communal",
+        "fr": "Commune"
+      },
+      "calefaccion": {
+        "es": "Individual eléctrica",
+        "en": "Individual, electric",
+        "fr": "Individuel, électrique"
+      },
+      "wifi": {
+        "es": "Fibra",
+        "en": "Fibre",
+        "fr": "Fibre"
+      },
+      "lavadora": {
+        "es": "Sí, en galería",
+        "en": "Yes, in utility area",
+        "fr": "Oui, en buanderie"
+      },
+      "parking": {
+        "es": "Garaje incluido",
+        "en": "Garage included",
+        "fr": "Garage inclus"
+      },
+      "mascotas": {
+        "es": "No",
+        "en": "No",
+        "fr": "Non"
+      },
+      "desde": {
+        "es": "Octubre",
+        "en": "October",
+        "fr": "Octobre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "5 meses",
+        "en": "5 months",
+        "fr": "5 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "3ª planta exterior con ascensor · Pista de tenis y gimnasio en la urbanización · Armarios empotrados · Orientación este",
+        "en": "3rd floor with lift · Tennis court and gym in the development · Fitted wardrobes · East-facing",
+        "fr": "3e étage avec ascenseur · Court de tennis et salle de sport dans la résidence · Placards intégrés · Exposition est"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-05",
+      "nombre": "Cala Blanca 1",
+      "zona": {
+        "es": "Jávea · Cala Blanca",
+        "en": "Jávea · Cala Blanca",
+        "fr": "Jávea · Cala Blanca"
+      },
+      "zonaFiltro": "Cala Blanca",
+      "mapa": {
+        "lat": 38.7617,
+        "lon": 0.2066
+      },
+      "dorm": 3,
+      "banos": 2,
+      "capacidad": 6,
+      "m2": "95 m²",
+      "precioMes": "1.100 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "1Tl5NOvZv_rExkVnutmGPfbrF5DrcEQT_",
+        "1mSvc93EoHAoberuYdI7tVx-aJX6wePMH",
+        "1lWeo4j1wQNVatVI2hkhHmIUBCQrx4Msk",
+        "1QqGclE-A8NmI50JTRI371GIza097ITQg",
+        "10V0An1fBX8-5LDqtC9HGihTJa5oEw40I",
+        "1SOk8xYZxQcssc0Dx3zN_P0Gy1vuBaHA_",
+        "1-PTWWeDnGzH-vz1RJfEIpeEcduDUe1it",
+        "16rQYFVKMcl2znkDRHzp1r_Kx5eIumtip"
+      ],
+      "alt": {
+        "es": "Vista al Montgó desde el balcón, Cala Blanca",
+        "en": "View of the Montgó from the balcony, Cala Blanca",
+        "fr": "Vue sur le Montgó depuis le balcon, Cala Blanca"
+      },
+      "desc": {
+        "es": "Lo primero que se ve al abrir la persiana es el Montgó entero, y esa vista no se cansa en nueve meses. Tres dormitorios dobles, salón comedor y un balcón con zona de chill-out que en Cala Blanca se usa casi todo el año. Baño completo con ducha, aseo aparte y cocina totalmente equipada. Ventiladores de techo y radiadores eléctricos de bajo consumo de nueva generación. Parking incluido y acceso al jardín de la comunidad. Cala Blanca es zona residencial de verdad: en invierno hay silencio y vecinos que se quedan. Se admiten mascotas.",
+        "en": "The first thing you see when you open the shutters is the whole of the Montgó, and that view doesn’t wear thin over nine months. Three double bedrooms, a living-dining room and a balcony with a chill-out corner that gets used almost all year in Cala Blanca. Full bathroom with shower, separate WC and a fully equipped kitchen. Ceiling fans and new-generation low-consumption electric radiators. Parking included and access to the communal garden. Cala Blanca is genuinely residential: quiet in winter, with neighbours who stay. Pets welcome.",
+        "fr": "La première chose que l’on voit en ouvrant les volets, c’est le Montgó tout entier — et cette vue ne lasse pas en neuf mois. Trois chambres doubles, un séjour-salle à manger et un balcon avec coin détente utilisable presque toute l’année à Cala Blanca. Salle de bains complète avec douche, WC séparé et cuisine entièrement équipée. Ventilateurs de plafond et radiateurs électriques basse consommation de nouvelle génération. Stationnement inclus et accès au jardin de la résidence. Cala Blanca est un vrai quartier résidentiel : silencieux l’hiver, avec des voisins à l’année. Animaux acceptés."
+      },
+      "calefaccion": {
+        "es": "Radiadores eléctricos de bajo consumo",
+        "en": "Low-consumption electric radiators",
+        "fr": "Radiateurs électriques basse consommation"
+      },
+      "aire": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "wifi": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "trabajo": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "lavadora": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "parking": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "mascotas": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "5 meses",
+        "en": "5 months",
+        "fr": "5 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "2ª planta sin ascensor · Balcón con zona de chill-out y vistas al Montgó · Ventiladores de techo · Jardín comunitario · Armarios empotrados",
+        "en": "2nd floor, no lift · Balcony with chill-out area and Montgó views · Ceiling fans · Communal garden · Fitted wardrobes",
+        "fr": "2e étage, sans ascenseur · Balcon avec coin détente et vue sur le Montgó · Ventilateurs de plafond · Jardin commun · Placards intégrés"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-06",
+      "nombre": "Cala Blanca 2",
+      "zona": {
+        "es": "Jávea · Cala Blanca, primera línea",
+        "en": "Jávea · Cala Blanca, seafront",
+        "fr": "Jávea · Cala Blanca, front de mer"
+      },
+      "zonaFiltro": "Cala Blanca",
+      "mapa": {
+        "lat": 38.7617,
+        "lon": 0.2066
+      },
+      "dorm": 2,
+      "banos": 1,
+      "capacidad": 4,
+      "m2": "80 m² (70 útiles)",
+      "precioMes": "950 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "1GBX5_IgEBlRBn0pOlVvnCmIhOuue03zD",
+        "1kuXlkUjAnDxz9qsNecHxCOHJqhSpNo0O",
+        "1wfZkB7oPLevRuOSvTHzZIpFux3qWtdLM",
+        "12NThfhgHjgACc7HjjQLZSHZM-25tc-ub",
+        "1-2NH5snvDldJbt8iSGCjLQmfGlzYmSh8",
+        "1DZkiT1YcIpqtIfC2W4-UCDXQbX-tZRTX",
+        "1OuTNLroXu2NJExWY49TJqqhyKiq95BrH",
+        "1n3IoNn8IluK5Lmg2kE8nIpbLKxGQkqp1"
+      ],
+      "alt": {
+        "es": "Terraza con vistas al mar en Cala Blanca",
+        "en": "Terrace with sea views in Cala Blanca",
+        "fr": "Terrasse avec vue sur la mer à Cala Blanca"
+      },
+      "desc": {
+        "es": "Primera línea de mar en pleno Cala Blanca: se oye el agua desde dentro. Dos dormitorios de concepto abierto, tipo loft, separados por cortinas en lugar de puertas, lo que deja correr la luz de lado a lado; uno con cama doble y otro con dos individuales. Cocina totalmente equipada, Smart TV y wifi, pensado tanto para vivir como para trabajar de cara al mar. Terraza con vistas y parking privado incluido. El paseo, las calas y los restaurantes se hacen andando. Admite niños y mascotas.",
+        "en": "Right on the seafront in the heart of Cala Blanca: you can hear the water from inside. Two open-plan, loft-style bedrooms separated by curtains rather than doors, which lets the light run from one side to the other; one with a double bed, the other with two singles. Fully equipped kitchen, Smart TV and Wi-Fi, set up for living and for working facing the sea. Terrace with views and private parking included. The promenade, the coves and the restaurants are all walkable. Children and pets welcome.",
+        "fr": "En première ligne de mer, au cœur de Cala Blanca : on entend l’eau depuis l’intérieur. Deux chambres ouvertes, façon loft, séparées par des rideaux plutôt que par des portes, ce qui laisse la lumière circuler d’un bout à l’autre ; l’une avec un lit double, l’autre avec deux lits simples. Cuisine entièrement équipée, Smart TV et Wi-Fi, aussi bien pour vivre que pour travailler face à la mer. Terrasse avec vue et stationnement privé inclus. La promenade, les criques et les restaurants se font à pied. Enfants et animaux bienvenus."
+      },
+      "calefaccion": {
+        "es": "Individual eléctrica",
+        "en": "Individual, electric",
+        "fr": "Individuel, électrique"
+      },
+      "wifi": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "parking": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "mascotas": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "4 meses",
+        "en": "4 months",
+        "fr": "4 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "2ª planta exterior sin ascensor · Vistas al mar · Dormitorios abiertos separados por cortinas · Smart TV",
+        "en": "2nd floor, outward-facing, no lift · Sea views · Open bedrooms divided by curtains · Smart TV",
+        "fr": "2e étage sur rue, sans ascenseur · Vue mer · Chambres ouvertes séparées par des rideaux · Smart TV"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-07",
+      "nombre": "Villa Vistes",
+      "zona": {
+        "es": "Benissa · Cala Advocat – Baladrar",
+        "en": "Benissa · Cala Advocat – Baladrar",
+        "fr": "Benissa · Cala Advocat – Baladrar"
+      },
+      "zonaFiltro": "Benissa",
+      "mapa": {
+        "lat": 38.6729,
+        "lon": 0.0987
+      },
+      "dorm": 3,
+      "banos": 2,
+      "capacidad": 6,
+      "m2": "130 m²",
+      "precioMes": "2.500 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "1LqOMx0qZkv--3uyhhm38R1EXWIloTjxk",
+        "1LDDjKwazHJhDfF6X8--44rVxJ1D_Z6eu",
+        "1ZYRfW0_fqAFc0KoL-Xm24XJy1IRB_xnL",
+        "1xPSbaT9Y7p_wl6I9YpSUol9C3C-H33JE",
+        "13NScLV3VyHvIdMpKxmiOKXyNfo54QyDq",
+        "16boTIveG8s3WUg9Ig1xfGD5y38g1aGxQ",
+        "1KvBkYOEmg7mJrYwYUgB_NX1Y2x0r1obm",
+        "1p25PFvd1uy1IMAJ4Tukirp1YkPhv82xy"
+      ],
+      "alt": {
+        "es": "Piscina infinity de Villa Vistes con vistas al mar, Benissa",
+        "en": "Infinity pool at Villa Vistes with sea views, Benissa",
+        "fr": "Piscine à débordement de la Villa Vistes avec vue mer, Benissa"
+      },
+      "desc": {
+        "es": "Villa independiente en Cala Advocat, entre Benissa y Moraira, con piscina infinity mirando al mar y a la montaña. Tres dormitorios de matrimonio, cocina moderna abierta con barra al salón y varias zonas de trabajo con wifi repartidas por la casa. Dos terrazas: una con barbacoa y mesa grande, otra volcada sobre la piscina, con tumbonas y sofás. Dos duchas, una bañera y un pequeño rincón de gimnasio con sacos y pesas. Chimenea para los meses de invierno y aire acondicionado en todas las habitaciones. A las calas Baladrar y Advocat se puede bajar andando.",
+        "en": "A detached villa in Cala Advocat, between Benissa and Moraira, with an infinity pool facing the sea and the mountains. Three double bedrooms, a modern open kitchen with a bar onto the living room, and several work spots with Wi-Fi around the house. Two terraces: one with a barbecue and a large table, the other overlooking the pool with loungers and sofas. Two showers, a bathtub and a small gym corner with punchbags and weights. A fireplace for the winter months and air conditioning in every room. Baladrar and Advocat coves are walkable.",
+        "fr": "Villa indépendante à Cala Advocat, entre Benissa et Moraira, avec piscine à débordement face à la mer et à la montagne. Trois chambres doubles, cuisine moderne ouverte avec bar sur le séjour et plusieurs postes de travail avec Wi-Fi répartis dans la maison. Deux terrasses : l’une avec barbecue et grande table, l’autre surplombant la piscine, avec transats et canapés. Deux douches, une baignoire et un petit coin gym avec sacs de frappe et haltères. Cheminée pour les mois d’hiver et climatisation dans toutes les pièces. Les criques de Baladrar et d’Advocat se rejoignent à pied."
+      },
+      "piscina": {
+        "es": "Privada, tipo infinity con vistas",
+        "en": "Private infinity pool with views",
+        "fr": "Privée, à débordement avec vue"
+      },
+      "calefaccion": {
+        "es": "Central",
+        "en": "Central",
+        "fr": "Central"
+      },
+      "aire": {
+        "es": "Sí, en toda la casa",
+        "en": "Yes, throughout",
+        "fr": "Oui, dans toute la maison"
+      },
+      "chimenea": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "wifi": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "trabajo": {
+        "es": "Varias zonas de trabajo",
+        "en": "Several work spaces",
+        "fr": "Plusieurs espaces de travail"
+      },
+      "parking": {
+        "es": "Privado incluido",
+        "en": "Private, included",
+        "fr": "Privé, inclus"
+      },
+      "mascotas": {
+        "es": "No",
+        "en": "No",
+        "fr": "Non"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "3 meses",
+        "en": "3 months",
+        "fr": "3 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "Chalet independiente de 2 plantas · Vistas al mar y a la montaña · Barbacoa · Zona de gimnasio · Smart TV 55\" · Orientación sur y este",
+        "en": "Detached two-storey house · Sea and mountain views · Barbecue · Gym corner · 55\" Smart TV · South and east facing",
+        "fr": "Villa indépendante sur 2 niveaux · Vue mer et montagne · Barbecue · Coin gym · Smart TV 55\" · Exposition sud et est"
+      },
+      "estado": "disponible"
+    },
+    {
+      "ref": "RR-08",
+      "nombre": "Villa Valentina",
+      "zona": {
+        "es": "Jávea · Toscamar",
+        "en": "Jávea · Toscamar",
+        "fr": "Jávea · Toscamar"
+      },
+      "zonaFiltro": "Toscamar",
+      "mapa": {
+        "lat": 38.7589,
+        "lon": 0.2046
+      },
+      "dorm": 1,
+      "banos": 1,
+      "capacidad": {
+        "es": "2 adultos y hasta 2 niños",
+        "en": "2 adults and up to 2 children",
+        "fr": "2 adultes et jusqu’à 2 enfants"
+      },
+      "m2": null,
+      "precioMes": "1.000 €",
+      "meses": [
+        "sep",
+        "oct",
+        "nov",
+        "dic",
+        "ene",
+        "feb",
+        "mar",
+        "abr",
+        "may",
+        "jun"
+      ],
+      "fotos": [
+        "https://riuraurentals.com/wp-content/uploads/2026/04/1.webp",
+        "1mRtSyrrTxdPK8kK16oxz9yNP912F6y7t",
+        "https://riuraurentals.com/wp-content/uploads/2026/04/9.webp",
+        "https://riuraurentals.com/wp-content/uploads/2026/04/4.webp",
+        "https://riuraurentals.com/wp-content/uploads/2026/04/38.webp",
+        "https://riuraurentals.com/wp-content/uploads/2026/04/30.webp",
+        "https://riuraurentals.com/wp-content/uploads/2026/04/23.webp",
+        "https://riuraurentals.com/wp-content/uploads/2026/04/20.webp"
+      ],
+      "alt": {
+        "es": "Entrada ajardinada de Villa Valentina, urbanización Toscamar",
+        "en": "Garden entrance at Villa Valentina, Toscamar",
+        "fr": "Entrée arborée de la Villa Valentina, Toscamar"
+      },
+      "desc": {
+        "es": "Adosado pequeño y muy cuidado en Toscamar, una urbanización cerrada, arbolada y tranquila entre Cala Blanca y el camino que sube al Portitxol. Un dormitorio de matrimonio y un sofá cama amplio en el salón: da para una pareja o una familia corta. Desde el salón se sale a una naya cubierta con zona de chill-out y a un jardín privado con mesa para comer fuera. La urbanización tiene piscina, pista de tenis y hasta restaurante propio, y el parking es libre dentro del recinto. Solo se alquila a familias.",
+        "en": "A small, carefully kept terraced house in Toscamar, a gated, tree-lined and quiet development between Cala Blanca and the road up to Portitxol. One double bedroom plus a generous sofa bed in the living room: enough for a couple or a small family. The living room opens onto a covered naya with a chill-out corner and a private garden with a table for eating outside. The development has a pool, a tennis court and even its own restaurant, and parking inside the gates is free. Families only.",
+        "fr": "Petite maison mitoyenne très soignée à Toscamar, une résidence fermée, arborée et tranquille entre Cala Blanca et la route qui monte au Portitxol. Une chambre double et un grand canapé-lit au salon : de quoi loger un couple ou une petite famille. Le séjour ouvre sur une naya couverte avec coin détente et sur un jardin privé avec table pour manger dehors. La résidence dispose d’une piscine, d’un court de tennis et même de son propre restaurant, et le stationnement à l’intérieur est libre. Location réservée aux familles."
+      },
+      "piscina": {
+        "es": "Comunitaria",
+        "en": "Communal",
+        "fr": "Commune"
+      },
+      "aire": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "wifi": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui"
+      },
+      "parking": {
+        "es": "Gratuito dentro de la urbanización",
+        "en": "Free inside the development",
+        "fr": "Gratuit dans la résidence"
+      },
+      "mascotas": {
+        "es": "No",
+        "en": "No",
+        "fr": "Non"
+      },
+      "desde": {
+        "es": "Septiembre",
+        "en": "September",
+        "fr": "Septembre"
+      },
+      "hasta": {
+        "es": "Junio",
+        "en": "June",
+        "fr": "Juin"
+      },
+      "minimo": {
+        "es": "11 noches",
+        "en": "11 nights",
+        "fr": "11 nuits"
+      },
+      "maximo": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "suministros": {
+        "es": "No incluidos en el precio",
+        "en": "Not included in the price",
+        "fr": "Non compris dans le prix"
+      },
+      "fianza": {
+        "es": "2 meses",
+        "en": "2 months",
+        "fr": "2 mois"
+      },
+      "extra": {
+        "es": "Urbanización cerrada con piscina, pista de tenis y restaurante · Naya cubierta con zona de chill-out · Jardín privado con mesa · Smart TV · Solo familias, sin mascotas ni fiestas, no se puede fumar dentro",
+        "en": "Gated development with pool, tennis court and restaurant · Covered naya with chill-out area · Private garden with table · Smart TV · Families only, no pets, no parties, no smoking indoors",
+        "fr": "Résidence fermée avec piscine, court de tennis et restaurant · Naya couverte avec coin détente · Jardin privé avec table · Smart TV · Familles uniquement, sans animaux ni fêtes, non-fumeur à l’intérieur"
+      },
+      "estado": "disponible"
+    }
+  ]
+}

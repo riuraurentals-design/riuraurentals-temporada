@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riu Rau Rentals · Alquiler de temporada</title>
+<meta name="description" content="Casas preparadas para vivir meses en Jávea y la Costa Blanca. Alquiler de temporada gestionado directamente por nosotros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RIU RAU RENTALS — DOSSIER TEMPORADA
+   Sistema de tokens. Cambia aquí y cambia en todo el documento.
+   ============================================================ */
+:root{
+  /* Paleta DS Riu Rau (valores literales de tokens/colors.css) */
+  --papel:#ffffff;              /* blanco */
+  --papel-2:#FBF3E1;             /* crema-soft — contraste */
+  --tinta:#3a2e12;               /* tinta */
+  --tinta-2:#7a5a1f;             /* tinta-soft */
+  --mostaza:#925D00;             /* mostaza — titulares y enlaces */
+  --mostaza-soft:#b8965a;        /* mostaza-soft — kickers e iconos */
+  --marina:#2DACBA;              /* marina — pines, olas, puntos */
+  --marina-dark:#14707a;         /* marina-dark — botones y texto de temporada */
+  --oro:#e0a63c;                 /* acento */
+  --noche:#160f04;               /* noche */
+  --azul:#2DACBA;                /* alias legado */
+  --linea:rgba(58,46,18,.15);
+  --linea-2:rgba(58,46,18,.07);
+  --alerta:#B3261E;
+  --sombra:0 12px 30px rgba(58,46,18,.12);
+  --sombra-hover:0 20px 44px -14px rgba(58,46,18,.22);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+
+  --display:"Playfair Display",Georgia,serif;
+  --texto:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
+  --ancho:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papel);color:var(--tinta);
+  font-family:var(--texto);font-weight:300;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.wrap{max-width:var(--ancho);margin:0 auto;padding:0 var(--s3)}
+@media(min-width:800px){.wrap{padding:0 var(--s4)}}
+
+/* --- utilidades tipográficas --- */
+.kicker{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mostaza);font-weight:500;
+}
+.serif{font-family:var(--display);font-weight:400}
+.italic{font-family:var(--display);font-style:italic;font-weight:400}
+
+/* ============================ CABECERA ============================ */
+header{
+  position:sticky;top:0;z-index:40;background:rgba(250,247,241,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--linea-2);
+}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
+  max-width:var(--ancho);margin:0 auto;padding:.85rem var(--s3)}
+@media(min-width:800px){.head-in{padding:.9rem var(--s4)}}
+.mark{display:flex;align-items:baseline;gap:.5rem;text-decoration:none}
+.mark .rr{
+  font-family:var(--display);font-size:1.45rem;line-height:1;letter-spacing:-.02em;
+  color:var(--mostaza);
+}
+.mark .co{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-2)}
+.langs{display:flex;gap:.15rem;font-family:var(--mono);font-size:.72rem}
+.langs button{padding:.32rem .5rem;letter-spacing:.08em;color:var(--tinta-2);border-bottom:2px solid transparent}
+.langs button[aria-pressed="true"]{color:var(--tinta);border-bottom-color:var(--mostaza)}
+.langs button:hover{color:var(--tinta)}
+
+/* ============================ AVISO BORRADOR ============================ */
+#borrador{background:var(--alerta);color:#fff;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.06em;padding:.5rem var(--s3);text-align:center}
+#borrador[hidden]{display:none}
+
+/* ============================ HERO ============================ */
+.hero{padding:var(--s5) 0 var(--s4)}
+@media(min-width:800px){.hero{padding:var(--s6) 0 var(--s5)}}
+.hero h1{
+  font-family:var(--display);font-weight:400;margin:.9rem 0 0;
+  font-size:clamp(2.1rem,6.4vw,4.1rem);line-height:1.06;letter-spacing:-.02em;max-width:16ch;
+}
+.hero h1 em{font-style:italic;color:var(--mostaza)}
+.hero p{margin:var(--s3) 0 0;max-width:46ch;color:var(--tinta-2);font-size:1.02rem}
+.hero-rule{height:1px;background:var(--linea);margin:var(--s4) 0 0}
+
+/* ============================ POR QUÉ ============================ */
+.porque{padding:var(--s4) 0 var(--s5)}
+.porque-grid{display:grid;gap:var(--s3);margin-top:var(--s3)}
+@media(min-width:760px){.porque-grid{grid-template-columns:repeat(4,1fr);gap:var(--s3)}}
+.pt{border-top:1px solid var(--linea);padding-top:.9rem}
+.pt b{display:block;font-family:var(--mono);font-size:.7rem;color:var(--mostaza);letter-spacing:.1em;margin-bottom:.5rem;font-weight:500}
+.pt h3{font-family:var(--display);font-weight:500;font-size:1.06rem;margin:0 0 .35rem;letter-spacing:-.01em}
+.pt p{margin:0;font-size:.9rem;color:var(--tinta-2);line-height:1.55}
+
+/* ============================ FILTROS ============================ */
+.barra{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  padding:var(--s3) 0;background:var(--papel);z-index:30}
+@media(min-width:900px){.barra{position:sticky;top:57px}}
+.filtros{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:flex-start}
+.fgrupo{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.fgrupo>span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{border:1px solid var(--linea);padding:.34rem .7rem;font-size:.8rem;line-height:1.2;
+  border-radius:999px;color:var(--tinta-2);transition:all .16s ease;white-space:nowrap}
+.chip:hover{border-color:var(--tinta);color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.fcount{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--tinta-2);padding-top:1.3rem}
+
+/* ============================ GRID DE FICHAS ============================ */
+.grid{display:grid;gap:var(--s4) var(--s3);padding:var(--s4) 0 var(--s6)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s3)}}
+
+.card{text-align:left;width:100%;display:flex;flex-direction:column;gap:.85rem;
+  border-bottom:1px solid transparent;padding-bottom:.4rem;transition:border-color .2s ease}
+.card:hover{border-bottom-color:var(--mostaza)}
+.card-foto{position:relative;overflow:hidden;background:var(--papel-2);aspect-ratio:4/3}
+.card-foto img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-foto img{transform:scale(1.035)}
+.sinfoto{position:absolute;inset:0;display:grid;place-items:center;background:var(--papel-2);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2)}
+.ref{position:absolute;top:.6rem;left:.6rem;background:var(--papel);color:var(--tinta);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;padding:.24rem .5rem;font-weight:500}
+.card h3{font-family:var(--display);font-weight:500;font-size:1.28rem;margin:0;letter-spacing:-.015em}
+.card-zona{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mostaza);margin:-.5rem 0 0}
+.card-specs{font-size:.86rem;color:var(--tinta-2);margin:0}
+.card-pie{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);
+  border-top:1px solid var(--linea-2);padding-top:.6rem;margin-top:.15rem}
+.card-precio{font-family:var(--display);font-size:1.02rem}
+.card-precio small{font-family:var(--texto);font-size:.72rem;color:var(--tinta-2)}
+.card-ver{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mostaza)}
+
+/* regleta de meses — elemento firma */
+.regleta{display:flex;gap:2px;margin-top:.1rem}
+.regleta i{flex:1;height:4px;background:var(--linea-2);font-style:normal}
+.regleta i.on{background:var(--azul)}
+.regleta i.na{background:repeating-linear-gradient(45deg,var(--linea-2),var(--linea-2) 2px,transparent 2px,transparent 4px)}
+.regleta-leyenda{display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:.55rem;letter-spacing:.06em;color:var(--tinta-2);margin-top:.3rem;text-transform:uppercase}
+
+.vacio{grid-column:1/-1;padding:var(--s5) 0;text-align:center;border-top:1px solid var(--linea)}
+.vacio p{font-family:var(--display);font-style:italic;font-size:1.3rem;margin:0 0 .8rem;color:var(--tinta-2)}
+
+/* ============================ MODAL FICHA ============================ */
+.modal{position:fixed;inset:0;z-index:60;display:none}
+.modal[open]{display:block}
+.modal-fondo{position:absolute;inset:0;background:rgba(23,20,15,.55);backdrop-filter:blur(3px)}
+.modal-caja{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-int{background:var(--papel);max-width:960px;margin:0 auto;min-height:100%}
+@media(min-width:900px){.modal-int{margin:var(--s4) auto;min-height:0}}
+.modal-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s2);padding:.8rem var(--s3);background:var(--papel);border-bottom:1px solid var(--linea-2)}
+.cerrar{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--linea);padding:.4rem .75rem;border-radius:999px}
+.cerrar:hover{border-color:var(--tinta)}
+
+.galeria{position:relative;background:var(--papel-2);aspect-ratio:3/2;overflow:hidden;touch-action:pan-y}
+.galeria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.galeria img.act{opacity:1}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px;
+  background:rgba(250,247,241,.9);display:grid;place-items:center;transition:background .2s}
+.gnav:hover{background:var(--papel)}
+.gnav.prev{left:.6rem}.gnav.next{right:.6rem}
+.gnav svg{width:16px;height:16px}
+.gcont{position:absolute;bottom:.6rem;right:.7rem;font-family:var(--mono);font-size:.66rem;
+  background:rgba(250,247,241,.9);padding:.2rem .5rem;letter-spacing:.08em}
+
+.modal-cuerpo{padding:var(--s4) var(--s3) var(--s5)}
+@media(min-width:800px){.modal-cuerpo{padding:var(--s4) var(--s4) var(--s5)}}
+.modal-cuerpo h2{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,4vw,2.3rem);
+  margin:.5rem 0 .2rem;letter-spacing:-.02em}
+.modal-desc{max-width:60ch;color:var(--tinta-2);margin:var(--s2) 0 0}
+
+.mapa{margin-top:var(--s4);border-top:1px solid var(--linea);padding-top:.85rem}
+.mapa-cab{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);margin-bottom:.6rem}
+.mapa-link{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-decoration:none;
+  color:var(--tinta-2);border-bottom:1px solid var(--linea)}
+.mapa-link:hover{color:var(--mostaza);border-bottom-color:var(--mostaza)}
+.mapa iframe{width:100%;height:190px;border:1px solid var(--linea);display:block;filter:saturate(.72)}
+.ficha{margin-top:var(--s4);display:grid;gap:var(--s3)}
+@media(min-width:700px){.ficha{grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4)}}
+.fbloque{border-top:1px solid var(--linea);padding-top:.85rem}
+.fbloque h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mostaza);margin:0 0 .7rem;font-weight:500}
+.frow{display:flex;justify-content:space-between;gap:var(--s2);padding:.32rem 0;
+  border-bottom:1px solid var(--linea-2);font-size:.88rem}
+.frow dt{color:var(--tinta-2);flex:0 0 auto}
+.frow dd{margin:0;text-align:right}
+.falta{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--tinta-2)}
+body.draft .falta{color:var(--alerta)}
+
+.cta{margin-top:var(--s4);border-top:1px solid var(--linea);padding-top:var(--s3);
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.15rem;font-size:.88rem;
+  text-decoration:none;transition:all .18s ease;border:1px solid var(--tinta)}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.btn-p{background:var(--tinta);color:var(--papel)}
+.btn-p:hover{background:var(--mostaza);border-color:var(--mostaza)}
+.btn-s:hover{background:var(--papel-2)}
+.cta-nota{font-family:var(--mono);font-size:.66rem;color:var(--tinta-2);letter-spacing:.05em;width:100%}
+
+/* ============================ CIERRE + PIE ============================ */
+.cierre{background:var(--papel-2);padding:var(--s5) 0}
+.cierre h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,4.4vw,2.6rem);
+  margin:.8rem 0 var(--s2);letter-spacing:-.02em;max-width:20ch}
+.cierre h2 em{font-style:italic;color:var(--mostaza)}
+.cierre p{max-width:48ch;color:var(--tinta-2);margin:0 0 var(--s3)}
+footer{padding:var(--s4) 0;font-size:.82rem;color:var(--tinta-2);border-top:1px solid var(--linea)}
+.foot-grid{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);justify-content:space-between;align-items:flex-start}
+footer a{text-decoration:none;border-bottom:1px solid var(--linea)}
+footer a:hover{border-bottom-color:var(--mostaza);color:var(--mostaza)}
+.legal{font-family:var(--mono);font-size:.64rem;line-height:1.7;max-width:52ch;color:var(--tinta-2);margin-top:var(--s3)}
+
+
+
+/* ============================ CABECERA-DOCUMENTO ============================ */
+.docmeta{padding:var(--s4) 0 var(--s3);border-bottom:1px solid var(--linea)}
+.docmeta-kicker{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mostaza);font-weight:500;display:block;
+}
+.docmeta-h1{
+  font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,4.2vw,2.35rem);
+  line-height:1.06;letter-spacing:-.02em;margin:.5rem 0 0;color:var(--tinta);max-width:24ch;
+}
+.docmeta-h1 em{font-style:italic;color:var(--mostaza)}
+.docmeta-datos{
+  display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);
+  margin:var(--s4) 0 0;
+}
+.docmeta-dato{border-top:1px solid var(--tinta);padding-top:.55rem;min-width:110px;flex:0 0 auto}
+.docmeta-dato b{
+  display:block;font-family:var(--display);font-weight:400;
+  font-size:clamp(1.7rem,3.6vw,2.15rem);line-height:1;color:var(--tinta);
+  letter-spacing:-.02em;
+}
+.docmeta-dato span{
+  display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--tinta-2);font-weight:500;margin-top:.45rem;
+}
+.docmeta-como{max-width:60ch;color:var(--tinta-2);font-size:.94rem;line-height:1.6;margin:var(--s3) 0 0}
+
+/* ============================ HEADER PRO (compacto) ============================ */
+.head-in .head-meta{display:flex;align-items:center;gap:var(--s3)}
+.head-in .head-actualizado{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  color:var(--tinta-2);text-transform:uppercase;font-weight:500;white-space:nowrap;
+}
+@media(max-width:520px){.head-in .head-actualizado{display:none}}
+
+/* ============================ DISPONIBILIDAD EN TARJETA ============================ */
+.card-disp{
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mostaza);font-weight:500;
+  margin:.3rem 0 .1rem;
+}
+.card-disp .sep{color:var(--tinta-2);margin:0 .5em;opacity:.7}
+.card-specs{margin:.35rem 0 0}
+
+/* ============================ FOOTER PRO ============================ */
+.pro-foot{background:var(--papel-2);padding:var(--s5) 0 var(--s4);border-top:1px solid var(--linea)}
+.pro-foot-in{
+  display:grid;gap:var(--s4);grid-template-columns:1fr;
+  align-items:start;margin-bottom:var(--s4);
+}
+@media(min-width:760px){
+  .pro-foot-in{grid-template-columns:1fr 1fr auto;gap:var(--s5)}
+}
+.pro-foot-marca .mark{margin-bottom:.5rem}
+.pro-foot-tag{font-size:.88rem;color:var(--tinta-2);max-width:36ch;line-height:1.55}
+.pro-foot-contacto{font-size:.94rem;line-height:1.75}
+.pro-foot-contacto a{color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linea)}
+.pro-foot-contacto a:hover{border-bottom-color:var(--mostaza);color:var(--mostaza)}
+.pro-foot-cta{display:flex;flex-direction:column;gap:.6rem}
+.pro-foot .legal{
+  font-size:.72rem;color:var(--tinta-2);opacity:.85;
+  border-top:1px solid var(--linea);padding-top:var(--s3);margin:0;line-height:1.55;
+}
+
+
+/* ============================ ESTADOS: alquilada / reservada ============================ */
+.card{position:relative}
+.card[data-estado="alquilada"] .card-foto,
+.card[data-estado="alquilada"] .card-body{opacity:.55}
+.card[data-estado="alquilada"]{cursor:default}
+.card[data-estado="reservada"] .card-foto{opacity:.85}
+.sello{
+  position:absolute; top:14px; right:14px; z-index:3;
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.16em;
+  text-transform:uppercase; font-weight:600;
+  padding:.35rem .65rem;
+  background:#20201E; color:#FAF7F1;
+  border-radius:2px; line-height:1;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.sello.reservada{background:#B58900; color:#fff}
+.sello.alquilada{background:#20201E; color:#FAF7F1}
+@media(max-width:520px){.sello{top:10px; right:10px; font-size:.58rem; padding:.3rem .55rem}}
+
+/* ============================ HONORARIOS DESTACADOS ============================ */
+.hon{background:var(--papel);border:1px solid var(--linea);padding:var(--s3) var(--s4) var(--s4);margin:var(--s3) 0 var(--s4)}
+.hon-titulo{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mostaza);font-weight:500;margin:0 0 var(--s3);display:block}
+.hon-tarifas{display:grid;gap:var(--s3);grid-template-columns:1fr;margin:0 0 var(--s3)}
+@media(min-width:640px){.hon-tarifas{grid-template-columns:repeat(3,1fr);gap:var(--s3)}}
+.tarifa{border-top:1px solid var(--tinta);padding-top:.55rem}
+.tarifa-tramo{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2);font-weight:500;margin-bottom:.35rem}
+.tarifa-precio{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.3;color:var(--tinta);letter-spacing:-.005em}
+.tarifa-precio b{font-weight:500;color:var(--mostaza);font-style:italic}
+.hon-nota{font-size:.88rem;color:var(--tinta-2);margin:0;line-height:1.55;max-width:60ch;padding-top:var(--s2);border-top:1px solid var(--linea)}
+
+/* ============================ REQUISITOS ============================ */
+.req{padding:var(--s5) 0 var(--s6);border-top:1px solid var(--linea)}
+.req h2{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.8rem,4.8vw,2.8rem);line-height:1.06;letter-spacing:-.02em;
+  margin:.5rem 0 0;max-width:22ch;
+}
+.req h2 em{font-style:italic;color:var(--mostaza)}
+.req-sub{max-width:56ch;color:var(--tinta-2);margin:var(--s3) 0 var(--s4);font-size:1.02rem}
+
+.req-bloque{border-top:1px solid var(--linea)}
+.req-bloque:last-of-type{border-bottom:1px solid var(--linea)}
+.req-bloque > summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:baseline;gap:var(--s3);
+  padding:var(--s3) 0 var(--s3);user-select:none;
+}
+.req-bloque > summary::-webkit-details-marker{display:none}
+.req-num{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;font-weight:500;
+  color:var(--mostaza);flex:0 0 auto;padding-top:.2rem;
+}
+.req-titulo{
+  font-family:var(--display);font-weight:500;font-size:1.2rem;letter-spacing:-.01em;
+  flex:1;color:var(--tinta);
+}
+.req-plus{
+  flex:0 0 auto;width:20px;height:20px;position:relative;opacity:.5;
+  transition:transform .25s ease,opacity .2s ease;margin-top:.35rem;
+}
+.req-plus::before,.req-plus::after{content:'';position:absolute;background:var(--tinta)}
+.req-plus::before{left:0;right:0;top:9.5px;height:1px}
+.req-plus::after{top:0;bottom:0;left:9.5px;width:1px}
+.req-bloque[open] > summary .req-plus{transform:rotate(45deg);opacity:.9}
+.req-bloque:hover .req-plus{opacity:.9}
+
+.req-cuerpo{padding:0 0 var(--s4)}
+.req-cuerpo > p{color:var(--tinta-2);max-width:62ch;margin:0 0 var(--s3);font-size:.96rem}
+.req-nota{
+  font-family:var(--display);font-style:italic;font-size:.95rem;color:var(--tinta-2);
+  border-left:2px solid var(--mostaza);padding:.35rem 0 .35rem 1rem;
+  margin:var(--s3) 0 0;max-width:60ch;line-height:1.55;
+}
+
+.tabla-req{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:var(--s2) 0 var(--s2)}
+.tabla-req table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+.tabla-req thead th{
+  text-align:left;padding:.5rem .8rem .5rem 0;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--tinta-2);font-weight:500;
+  border-bottom:1px solid var(--linea);white-space:nowrap;
+}
+.tabla-req td{
+  padding:.75rem .8rem .75rem 0;border-bottom:1px solid var(--linea-2);
+  vertical-align:top;line-height:1.55;color:var(--tinta-2);
+}
+.tabla-req td:first-child{color:var(--tinta);font-weight:400}
+.tabla-req tr:last-child td{border-bottom:0}
+
+.req-lista{list-style:none;margin:0;padding:0}
+.req-lista li{
+  padding:.9rem 0 .9rem 1.6rem;border-bottom:1px solid var(--linea-2);
+  position:relative;color:var(--tinta-2);font-size:.94rem;max-width:66ch;line-height:1.6;
+}
+.req-lista li::before{content:'';position:absolute;left:0;top:1.55rem;width:10px;height:1px;background:var(--mostaza)}
+.req-lista li:last-child{border-bottom:0}
+.req-lista li b{
+  color:var(--tinta);font-weight:500;font-family:var(--display);font-size:1.02rem;
+  display:block;margin-bottom:.2rem;font-style:normal;
+}
+
+/* ============================ IMPRESIÓN / PDF ============================ */
+#print{display:none}
+@media print{
+  header,.barra,.grid,.docmeta,.modal,footer,.pro-foot,.req,#borrador,.langs{display:none!important}
+  body{background:#fff;font-size:10pt}
+  #print{display:block}
+  .p-port{padding:0 0 10mm;border-bottom:.5pt solid #999}
+  .p-port h1{font-family:var(--display);font-size:26pt;margin:0 0 3mm;font-weight:400;letter-spacing:-.02em}
+  .p-casa{page-break-before:always;break-before:page;page-break-inside:avoid;break-inside:avoid}
+  .p-casa:first-of-type{page-break-before:avoid;break-before:auto;padding-top:8mm}
+  .p-casa img{width:100%;height:62mm;object-fit:cover;margin-bottom:4mm}
+  .p-casa h2{font-family:var(--display);font-size:16pt;margin:.5mm 0 0;font-weight:500;letter-spacing:-.02em}
+  .p-ref{font-family:var(--mono);font-size:7.5pt;letter-spacing:.12em;color:#925D00;text-transform:uppercase}
+  .p-desc{max-width:none;margin:2.5mm 0 4mm;font-size:9pt;line-height:1.45}
+  .p-tabla{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+  .p-tabla .fbloque{border-top:.5pt solid #999;padding-top:1.5mm;margin-bottom:2.5mm;break-inside:avoid}
+  .p-tabla .fbloque h4{font-size:7pt;margin:0 0 1mm}
+  .p-tabla .frow{border-bottom:.3pt solid #ddd;font-size:8.5pt;padding:.9mm 0;line-height:1.3}
+  .p-tabla .falta{font-size:7.5pt;color:#777}
+  .estancia{display:grid;grid-template-columns:1fr 1fr 1fr;border:.5pt solid #999;border-radius:0;margin:3mm 0;background:transparent}
+  .estancia > div{padding:2mm 3mm;border-right:.3pt solid #ccc}
+  .estancia > div:last-child{border-right:none}
+  .estancia dt{font-size:6.5pt;letter-spacing:.12em;color:#925D00;text-transform:uppercase;margin:0 0 .5mm}
+  .estancia dd{font-family:'Playfair Display',serif;font-size:10pt;margin:0}
+  .estancia dd em{font-style:italic;color:#925D00}
+  .p-pie{margin-top:3mm;font-family:var(--mono);font-size:7pt;color:#666;
+    border-top:.5pt solid #999;padding-top:1.5mm}
+  .mapa{display:none}
+  a{border:none!important;text-decoration:none}
+}
+
+/* ============================ ANCLA CONDICIONES (header + sticky bar) ============================ */
+.nav-cond{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tinta);text-decoration:none;padding:.42rem .75rem;
+  border:1px solid var(--linea);border-radius:999px;white-space:nowrap;
+  transition:border-color .18s ease,color .18s ease,background .18s ease;
+  font-weight:500;
+}
+.nav-cond:hover{border-color:var(--mostaza);color:var(--mostaza)}
+.nav-cond .arrow{display:inline-block;margin-left:.35em;transition:transform .2s ease}
+.nav-cond:hover .arrow{transform:translateY(2px)}
+@media(max-width:640px){.head-meta .nav-cond{padding:.35rem .6rem;font-size:.62rem}}
+
+.barra-fin{margin-left:auto;display:flex;align-items:center;gap:var(--s3);padding-top:1.2rem}
+.barra-fin .fcount{margin:0;padding:0}
+.barra-fin .nav-cond-inline{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--tinta-2);text-decoration:none;border-bottom:1px solid var(--linea);
+  padding-bottom:.15rem;transition:color .18s,border-color .18s;
+}
+.barra-fin .nav-cond-inline:hover{color:var(--mostaza);border-bottom-color:var(--mostaza)}
+@media(max-width:720px){.barra-fin .nav-cond-inline{display:none}}
+
+/* ============================ TARJETA — jerarquía nueva ============================ */
+.card-disp{margin:.15rem 0 .1rem}
+.card-min{
+  display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--tinta-2);font-weight:500;
+  border:1px solid var(--linea);padding:.22rem .55rem;border-radius:999px;margin-top:.1rem;
+}
+.card-min b{color:var(--tinta);font-weight:500}
+.regleta{display:flex;gap:2px;margin:.35rem 0 .15rem}
+.regleta i{flex:1;height:5px;background:var(--linea-2);font-style:normal;border-radius:1px}
+.regleta i.on{background:var(--azul)}
+.regleta i.na{background:repeating-linear-gradient(45deg,var(--linea-2),var(--linea-2) 2px,transparent 2px,transparent 4px)}
+.regleta-leyenda{display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:.54rem;letter-spacing:.08em;color:var(--tinta-2);margin:0 0 .2rem;text-transform:uppercase}
+.card-pie{align-items:flex-end}
+.card-precio{font-size:1.22rem;letter-spacing:-.01em}
+.card-precio small{margin-left:.15rem;color:var(--tinta-2)}
+
+/* ============================ HONORARIOS — pieza clave ============================ */
+.hon{
+  background:linear-gradient(180deg,var(--papel-2) 0%, #EFE5D0 100%);
+  border:1px solid var(--linea);border-radius:2px;
+  padding:var(--s3) var(--s4) var(--s4);margin:var(--s3) 0 var(--s4);
+  box-shadow:0 1px 0 rgba(23,20,15,.04);position:relative;
+}
+.hon::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mostaza);
+}
+.hon-titulo{margin:0 0 var(--s3);display:flex;align-items:baseline;gap:.6rem}
+.hon-titulo::after{content:'';flex:1;height:1px;background:var(--linea);opacity:.6}
+.hon-tarifas{
+  display:grid;gap:var(--s3);grid-template-columns:1fr;
+  margin:0 0 var(--s3);
+}
+@media(min-width:640px){
+  .hon-tarifas{grid-template-columns:repeat(3,1fr);gap:0;
+    background:var(--papel);border:1px solid var(--linea);}
+  .hon-tarifas .tarifa{
+    padding:var(--s3) var(--s3) var(--s3);border-top:none;
+    border-right:1px solid var(--linea);
+  }
+  .hon-tarifas .tarifa:last-child{border-right:none}
+}
+@media(max-width:639px){
+  .hon-tarifas .tarifa{background:var(--papel);border:1px solid var(--linea);padding:var(--s3)}
+}
+.tarifa{position:relative}
+.tarifa-tramo{
+  display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--tinta-2);font-weight:500;margin-bottom:.6rem;
+}
+.tarifa-precio{
+  display:block;font-family:var(--display);font-weight:400;font-size:1.4rem;
+  line-height:1.15;color:var(--tinta);letter-spacing:-.01em;
+}
+.tarifa-precio b{font-weight:500;color:var(--mostaza);font-style:italic;font-size:1.55rem}
+.hon-nota{
+  font-size:.88rem;color:var(--tinta-2);margin:0;line-height:1.6;max-width:64ch;
+  padding-top:var(--s2);border-top:none;
+}
+
+/* Cabecera bloques req: numeral más presente */
+.req-num{font-size:.78rem}
+
+/* Imprimir: la ancla no debe salir */
+@media print{ .nav-cond,.barra-fin .nav-cond-inline{display:none!important} }
+
+
+/* ============================================================
+   REFINAMIENTO ON-BRAND (Riu Rau DS)
+   ============================================================ */
+
+/* Foco DS: contorno oro en vez de azul del sistema */
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
+body{color:var(--tinta);font-weight:300}
+::selection{background:var(--oro);color:var(--noche)}
+a:hover{color:var(--mostaza)}
+
+/* Kickers: mostaza-soft, no mostaza dura */
+.kicker,.card-zona,.docmeta-kicker,.tarifa-tramo,.pt b,.hon-titulo,.fbloque h4,
+.frow dt,.card-min,.card-disp,.head-actualizado,.legal,
+.gcont,.tabla-req thead th,.p-ref,.langs,.card-ver,
+.docmeta-dato span,.mapa-link,.pro-foot-tag,.regleta-leyenda,.cerrar{
+  color:var(--tinta-2);
+}
+.kicker,.docmeta-kicker,.card-zona,.pt b,.hon-titulo,.fbloque h4,.tarifa-tramo,
+.reqKicker,.cierreKicker{color:var(--mostaza-soft)}
+.card-zona,.docmeta-kicker,.hon-titulo,.tarifa-tramo,.pt b,.fbloque h4{
+  font-weight:500;
+}
+
+/* Titulares en Playfair, con italic reservada para el énfasis <em> */
+.hero h1,.docmeta-h1,.cierre h2,.req h2,.card h3,.modal-cuerpo h2,.p-port h1,.p-casa h2,.pt h3,.req-titulo,.tarifa-precio,.card-precio{
+  font-family:var(--display);letter-spacing:-.022em;
+}
+.hero h1 em,.docmeta-h1 em,.cierre h2 em,.req h2 em{
+  font-style:italic;color:var(--mostaza);font-weight:500;
+}
+.docmeta-h1,.req h2,.cierre h2{font-weight:500;line-height:1.05}
+
+/* Header — vidrio cálido DS */
+header{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid var(--linea-2);
+}
+.mark .rr{color:var(--mostaza);font-style:italic;font-weight:500}
+.mark .co{color:var(--mostaza-soft)}
+.langs button{
+  padding:.32rem .55rem;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.14em;color:var(--tinta-2);border-bottom:2px solid transparent;
+  transition:color .18s,border-color .18s;
+}
+.langs button[aria-pressed="true"]{color:var(--tinta);border-bottom-color:var(--oro)}
+.langs button:hover{color:var(--mostaza)}
+
+.nav-cond{
+  border-color:var(--linea);color:var(--tinta);border-radius:999px;
+  transition:all .2s var(--ease-out);
+}
+.nav-cond:hover{
+  background:var(--tinta);color:var(--papel);border-color:var(--tinta);
+}
+.nav-cond:hover .arrow{color:var(--oro)}
+
+/* Docmeta */
+.docmeta{padding-top:var(--s5);padding-bottom:var(--s4);border-bottom:1px solid var(--linea-2)}
+.docmeta-h1{max-width:22ch;font-size:clamp(2rem,5.4vw,3.2rem);margin-top:.7rem}
+.docmeta-como{font-size:1rem;color:var(--tinta-2);max-width:56ch}
+.docmeta-dato{border-top:1px solid var(--mostaza-soft)}
+.docmeta-dato b{color:var(--tinta);font-family:var(--display);font-weight:500}
+
+/* Barra sticky */
+.barra{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--linea-2)}
+.fgrupo>span{color:var(--mostaza-soft);font-weight:500;letter-spacing:.16em}
+.chip{
+  border-color:var(--linea);color:var(--tinta-2);
+  transition:all .2s var(--ease-out);font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.08em;padding:.4rem .8rem;
+}
+.chip:hover{border-color:var(--mostaza-soft);color:var(--tinta);background:rgba(255,238,207,.5)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--papel-2)}
+.fcount{color:var(--tinta-2);font-weight:500;letter-spacing:.1em}
+
+/* ============================ TARJETAS — tratamiento DS ============================ */
+.card{
+  background:transparent;border-bottom:none;padding:0;gap:0;
+  transition:transform .3s var(--ease-out);
+}
+.card:hover{transform:translateY(-3px)}
+.card-foto{
+  aspect-ratio:3/2;border-radius:22px;overflow:hidden;
+  box-shadow:var(--sombra);background:var(--papel-2);
+  transition:box-shadow .3s var(--ease-out);
+}
+.card:hover .card-foto{box-shadow:var(--sombra-hover)}
+.card-foto img{
+  transition:transform 1.6s var(--ease-out);
+  transform:scale(1.02);
+}
+.card:hover .card-foto img{transform:scale(1.08)}
+.ref{display:none;
+  top:.85rem;left:.85rem;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-radius:999px;padding:.32rem .7rem;font-size:.62rem;
+  color:var(--tinta);letter-spacing:.14em;
+}
+.card > *{padding-left:.15rem;padding-right:.15rem}
+.card > .card-foto{padding:0}
+.card-zona{
+  margin:.95rem 0 .1rem;letter-spacing:.16em;font-size:.66rem;
+  color:var(--mostaza-soft);font-weight:500;
+}
+.card h3{
+  font-size:1.4rem;font-weight:500;letter-spacing:-.022em;
+  margin:.15rem 0 .1rem;color:var(--tinta);
+}
+.regleta{margin:.7rem 0 .2rem;gap:3px}
+.regleta i{height:5px;background:var(--linea-2);border-radius:2px}
+.regleta i.on{background:var(--marina)}
+.regleta-leyenda{margin-bottom:.1rem;font-size:.55rem;letter-spacing:.14em}
+.card-disp{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:var(--marina-dark);font-weight:500;margin:.2rem 0 .1rem;
+}
+.card-min{
+  background:transparent;border-color:var(--linea);border-radius:999px;
+  padding:.24rem .7rem;font-size:.6rem;letter-spacing:.14em;color:var(--tinta-2);
+}
+.card-min b{color:var(--tinta);font-weight:500}
+.card-specs{
+  color:var(--tinta-2);margin:.7rem 0 0;font-size:.86rem;
+}
+.card-pie{
+  border-top:1px solid var(--linea-2);padding-top:.8rem;margin-top:.8rem;
+  align-items:baseline;
+}
+.card-precio{
+  font-family:var(--display);font-size:1.3rem;font-weight:500;
+  color:var(--tinta);letter-spacing:-.02em;
+}
+.card-precio small{
+  font-family:var(--texto);font-size:.68rem;color:var(--tinta-2);
+  letter-spacing:.05em;margin-left:.1rem;font-weight:400;
+}
+.card-ver{
+  color:var(--mostaza);letter-spacing:.14em;font-weight:500;font-size:.66rem;
+  transition:color .2s;
+}
+.card:hover .card-ver{color:var(--marina-dark)}
+
+/* ============================ SECCIÓN CONDICIONES ============================ */
+.req{padding-top:var(--s6)}
+.req h2{font-size:clamp(1.9rem,5vw,3rem);margin-top:.6rem}
+.req-sub{font-size:1rem;max-width:58ch;line-height:1.65}
+.req-bloque{border-color:var(--linea-2)}
+.req-bloque:last-of-type{border-bottom-color:var(--linea-2)}
+.req-bloque > summary{padding:var(--s3) 0}
+.req-num{
+  font-family:var(--mono);color:var(--mostaza-soft);font-weight:500;
+  font-size:.72rem;letter-spacing:.18em;
+}
+.req-titulo{
+  font-family:var(--display);font-style:normal;font-weight:500;
+  font-size:1.25rem;color:var(--tinta);letter-spacing:-.015em;
+}
+.req-bloque[open] > summary .req-titulo{color:var(--mostaza)}
+.req-plus::before,.req-plus::after{background:var(--tinta-2)}
+.req-nota{
+  border-left-color:var(--oro);color:var(--tinta-2);
+  background:rgba(224,166,60,.05);padding:.6rem 0 .6rem 1.1rem;
+}
+.tabla-req thead th{color:var(--mostaza-soft);border-bottom-color:var(--linea)}
+.tabla-req td{color:var(--tinta-2);border-bottom-color:var(--linea-2)}
+.tabla-req td:first-child{color:var(--tinta)}
+.req-lista li::before{background:var(--mostaza-soft);width:14px}
+.req-lista li b{color:var(--tinta);font-family:var(--display);font-weight:500}
+.req-lista li{border-bottom-color:var(--linea-2)}
+
+/* ============================ HONORARIOS — pieza clave ============================ */
+.hon{
+  background:var(--papel-2);
+  border:1px solid var(--linea-2);border-radius:22px;
+  padding:var(--s4);
+  box-shadow:0 6px 22px -10px rgba(58,46,18,.14);
+  position:relative;overflow:hidden;
+}
+.hon::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--mostaza) 0%,var(--oro) 100%);
+}
+.hon-titulo{
+  color:var(--mostaza-soft);font-family:var(--mono);
+  font-size:.66rem;letter-spacing:.18em;font-weight:500;
+}
+.hon-titulo::after{background:var(--linea)}
+.hon-tarifas{
+  background:rgba(251,243,225,.5);border:1px solid var(--linea-2);
+  border-radius:16px;overflow:hidden;
+}
+@media(min-width:640px){
+  .hon-tarifas{background:rgba(251,243,225,.6)}
+  .hon-tarifas .tarifa{border-right-color:var(--linea-2);padding:var(--s3) var(--s4)}
+}
+@media(max-width:639px){
+  .hon-tarifas{background:transparent;border:none;border-radius:0}
+  .hon-tarifas .tarifa{background:rgba(251,243,225,.7);border:1px solid var(--linea-2);border-radius:16px;padding:var(--s3)}
+}
+.tarifa-tramo{color:var(--mostaza-soft);font-weight:500;letter-spacing:.16em}
+.tarifa-precio{
+  font-family:var(--display);font-size:1.35rem;font-weight:400;
+  color:var(--tinta);letter-spacing:-.02em;
+}
+.tarifa-precio b{
+  font-family:var(--display);font-style:italic;font-weight:500;
+  color:var(--mostaza);font-size:1.55rem;
+}
+.hon-nota{
+  color:var(--tinta-2);border-top:1px solid var(--linea-2);
+  padding-top:var(--s3);margin-top:var(--s3);
+}
+
+/* ============================ MODAL — vidrio DS ============================ */
+.modal-fondo{
+  background:rgba(20,112,122,.55);
+  backdrop-filter:blur(20px) saturate(1.1);
+  -webkit-backdrop-filter:blur(20px) saturate(1.1);
+}
+.modal-int{
+  border-radius:22px;overflow:hidden;
+  box-shadow:0 30px 60px -18px rgba(20,60,66,.45);
+}
+@media(max-width:899px){.modal-int{border-radius:0}}
+.modal-top{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--linea-2)}
+.cerrar{
+  border-radius:999px;border-color:var(--linea);color:var(--tinta-2);
+  transition:all .2s var(--ease-out);
+}
+.cerrar:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.modal-int .ref{position:static;background:transparent;padding:0;color:var(--mostaza-soft)}
+.galeria{background:var(--papel-2)}
+.gnav{
+  background:rgba(255,255,255,.95);border:1px solid var(--linea-2);
+  transition:all .2s var(--ease-out);
+}
+.gnav:hover{background:var(--papel);transform:translateY(-50%) scale(1.05)}
+.gnav.prev:hover svg{transform:translateX(-3px);transition:transform .2s}
+.gnav.next:hover svg{transform:translateX(3px);transition:transform .2s}
+.gcont{
+  background:rgba(255,255,255,.95);color:var(--tinta);
+  border-radius:999px;padding:.32rem .7rem;letter-spacing:.12em;
+}
+.modal-cuerpo h2{
+  font-family:var(--display);font-weight:500;letter-spacing:-.022em;
+  font-size:clamp(1.7rem,4vw,2.5rem);
+}
+.modal-desc{color:var(--tinta-2);line-height:1.7;font-size:.98rem}
+
+/* Ficha técnica */
+.fbloque{border-top-color:var(--mostaza-soft)}
+.fbloque h4{color:var(--mostaza-soft);font-weight:500;letter-spacing:.16em}
+.frow{border-bottom-color:var(--linea-2)}
+.frow dt{color:var(--tinta-2)}
+.frow dd{color:var(--tinta)}
+
+/* Mapa */
+.mapa{border-top-color:var(--linea)}
+.mapa iframe{border-color:var(--linea-2);border-radius:16px;filter:saturate(.8) sepia(.05)}
+.mapa-link:hover{color:var(--mostaza)}
+
+/* ============================ BOTONES — CTA marina DS ============================ */
+.btn{
+  border-radius:999px;font-family:var(--mono);
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  padding:.85rem 1.35rem;transition:all .2s var(--ease-out);
+  border:1px solid var(--tinta);
+}
+.btn svg{width:14px;height:14px}
+.btn-p{background:var(--marina-dark);color:var(--papel);border-color:var(--marina-dark)}
+.btn-p:hover{background:var(--marina);border-color:var(--marina);transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(20,112,122,.4)}
+.btn-s{color:var(--tinta);border-color:var(--linea)}
+.btn-s:hover{border-color:var(--tinta);background:rgba(255,238,207,.4);transform:translateY(-1px)}
+.cta{border-top-color:var(--linea-2)}
+.cta-nota{color:var(--tinta-2)}
+
+/* ============================ PIE ============================ */
+.pro-foot{
+  background:var(--papel-2);
+  border-top:1px solid var(--linea-2);
+}
+.pro-foot-contacto{font-family:var(--mono);font-size:.86rem;letter-spacing:.03em}
+.pro-foot-contacto a{color:var(--tinta);border-bottom-color:var(--linea)}
+.pro-foot-contacto a:hover{color:var(--mostaza);border-bottom-color:var(--mostaza)}
+.pro-foot-tag{color:var(--tinta-2)}
+.pro-foot .legal{color:var(--tinta-2);opacity:.75;border-top-color:var(--linea-2)}
+
+/* Borrador — más discreto */
+#borrador{
+  background:var(--alerta);color:#fff;font-family:var(--mono);
+  font-size:.62rem;letter-spacing:.14em;font-weight:500;
+}
+
+/* Regleta legend fix */
+.regleta-leyenda{color:var(--tinta-2)}
+
+/* Ancla lisa en barra */
+.barra-fin .nav-cond-inline:hover{color:var(--mostaza)}
+
+/* Prefiere-reduced-motion: quita los zooms */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card-foto img{transform:none!important}
+}
+
+/* ============================ LOGO ============================ */
+.mark{display:inline-flex;align-items:center;gap:0;text-decoration:none;line-height:0}
+.mark img{display:block;height:44px;width:auto;transition:opacity .2s var(--ease-out)}
+.mark:hover img{opacity:.75}
+.pro-foot-marca .mark img{height:56px}
+@media(max-width:520px){.mark img{height:34px}.pro-foot-marca .mark img{height:44px}}
+
+/* ============================ FICHA — bloque estancia destacado ============================ */
+.estancia{
+  display:grid;gap:0;grid-template-columns:1fr 1fr 1fr;
+  background:var(--papel-2);border:1px solid var(--linea-2);border-radius:22px;
+  overflow:hidden;margin:var(--s3) 0 var(--s2);
+}
+.estancia > div{
+  padding:var(--s3);
+  border-right:1px solid var(--linea-2);
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.estancia > div:last-child{border-right:none}
+.estancia dt{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mostaza-soft);font-weight:500;margin:0;
+}
+.estancia dd{
+  font-family:var(--display);font-size:1.15rem;font-weight:500;
+  color:var(--tinta);letter-spacing:-.015em;margin:0;line-height:1.2;
+}
+.estancia dd em{font-style:italic;color:var(--mostaza);font-weight:500}
+@media(max-width:600px){
+  .estancia{grid-template-columns:1fr}
+  .estancia > div{border-right:none;border-bottom:1px solid var(--linea-2);padding:var(--s2) var(--s3)}
+  .estancia > div:last-child{border-bottom:none}
+}
+
+</style>
+</head>
+<body>
+
+<div id="borrador" hidden></div>
+
+<header>
+  <div class="head-in">
+    <a class="mark" href="https://riuraurentals.com" target="_blank" rel="noopener">
+      <img src="data:image/png;base64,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" alt="Riu Rau Rentals">
+    </a>
+    <div class="head-meta">
+      <span class="head-actualizado" data-i="actualizado"></span>
+      <a class="nav-cond" href="#requisitos" data-i="navCond"></a>
+      <nav class="langs" id="langs" aria-label="Idioma / Language / Langue">
+        <button data-lang="es" aria-pressed="true">ES</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+        <button data-lang="fr" aria-pressed="false">FR</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="docmeta wrap">
+    <span class="docmeta-kicker" data-i="docKicker"></span>
+    <h1 class="docmeta-h1" data-i="docH1" data-html></h1>
+    <p class="docmeta-como" data-i="docComo"></p>
+  </section>
+
+  <div class="barra">
+    <div class="wrap">
+      <div class="filtros">
+        <div class="fgrupo">
+          <span data-i="fDorm"></span>
+          <div class="chips" id="fDorm"></div>
+        </div>
+        <div class="fcount" id="fcount"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+
+
+  <section class="req wrap" id="requisitos">
+    <span class="kicker" data-i="reqKicker"></span>
+    <h2 data-i="reqH2" data-html></h2>
+    <p class="req-sub" data-i="reqSub"></p>
+
+    <details class="req-bloque" open>
+      <summary>
+        <span class="req-num">01</span>
+        <span class="req-titulo" data-i="req1t"></span>
+        <span class="req-plus" aria-hidden="true"></span>
+      </summary>
+      <div class="req-cuerpo">
+        <p data-i="req1i"></p>
+        <div class="tabla-req">
+          <table>
+            <thead><tr><th data-i="req1thM"></th><th data-i="req1thD"></th></tr></thead>
+            <tbody id="tblMotivos"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="req-bloque">
+      <summary>
+        <span class="req-num">02</span>
+        <span class="req-titulo" data-i="req2t"></span>
+        <span class="req-plus" aria-hidden="true"></span>
+      </summary>
+      <div class="req-cuerpo">
+        <p data-i="req2i"></p>
+        <ul class="req-lista" id="listaDocs"></ul>
+      </div>
+    </details>
+
+    <details class="req-bloque">
+      <summary>
+        <span class="req-num">03</span>
+        <span class="req-titulo" data-i="req3t"></span>
+        <span class="req-plus" aria-hidden="true"></span>
+      </summary>
+      <div class="req-cuerpo">
+        <p data-i="req3i"></p>
+
+        <div class="hon">
+          <span class="hon-titulo" data-i="honTit"></span>
+          <div class="hon-tarifas">
+            <div class="tarifa">
+              <span class="tarifa-tramo" data-i="honT1"></span>
+              <span class="tarifa-precio" data-i="honP1" data-html></span>
+            </div>
+            <div class="tarifa">
+              <span class="tarifa-tramo" data-i="honT2"></span>
+              <span class="tarifa-precio" data-i="honP2" data-html></span>
+            </div>
+            <div class="tarifa">
+              <span class="tarifa-tramo" data-i="honT3"></span>
+              <span class="tarifa-precio" data-i="honP3" data-html></span>
+            </div>
+          </div>
+          <p class="hon-nota" data-i="honNota"></p>
+        </div>
+
+        <div class="tabla-req">
+          <table>
+            <thead><tr><th data-i="req3thC"></th><th data-i="req3thI"></th><th data-i="req3thN"></th></tr></thead>
+            <tbody id="tblEcon"></tbody>
+          </table>
+        </div>
+        <p class="req-nota" data-i="req3nota"></p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="pro-foot">
+    <div class="wrap">
+      <div class="pro-foot-in">
+        <div class="pro-foot-marca">
+          <div class="mark"><img src="data:image/png;base64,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" alt="Riu Rau Rentals"></div>
+          <div class="pro-foot-tag" data-i="footTag"></div>
+        </div>
+        <div class="pro-foot-contacto">
+          <div><a href="tel:+34688761606">+34 688 76 16 06</a></div>
+          <div><a href="mailto:hola@riuraurentals.com">hola@riuraurentals.com</a></div>
+          <div><a href="https://riuraurentals.com" target="_blank" rel="noopener">riuraurentals.com</a></div>
+        </div>
+        <div class="pro-foot-cta">
+          <a class="btn btn-p" id="ctaWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+            <span data-i="btnWa"></span>
+          </a>
+          <a class="btn btn-s" id="ctaMail" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15"/><path d="m2.5 6 9.5 7 9.5-7"/></svg>
+            <span data-i="btnMail"></span>
+          </a>
+        </div>
+      </div>
+      <p class="legal" data-i="footLegal"></p>
+    </div>
+  </footer>
+</main>
+
+<!-- ===================== MODAL FICHA ===================== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+  <div class="modal-fondo" data-cerrar></div>
+  <div class="modal-caja">
+    <div class="modal-int">
+      <div class="modal-top">
+        <span class="ref" style="position:static" id="mRef"></span>
+        <button class="cerrar" data-cerrar data-i="cerrar"></button>
+      </div>
+      <div class="galeria" id="mGal">
+        <button class="gnav prev" id="gPrev" aria-label="←">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="gnav next" id="gNext" aria-label="→">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <span class="gcont" id="gCont"></span>
+      </div>
+      <div class="modal-cuerpo">
+        <p class="card-zona" style="margin:0" id="mZona"></p>
+        <h2 id="mTitulo"></h2>
+        <p class="modal-desc" id="mDesc"></p>
+        <div id="mEstancia"></div>
+        <div id="mMapa"></div>
+        <div class="ficha" id="mFicha"></div>
+        <div class="cta">
+          <a class="btn btn-p" id="mWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.6 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+            <span data-i="btnWaCasa"></span>
+          </a>
+          <a class="btn btn-s" id="mMail" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15"/><path d="m2.5 6 9.5 7 9.5-7"/></svg>
+            <span data-i="btnMail"></span>
+          </a>
+          <a class="btn btn-s" href="tel:+34688761606">+34 688 76 16 06</a>
+          <span class="cta-nota" data-i="ctaNota"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print"></div>
+
+<script>
+/* ==================================================================
+   1. DATOS DE LAS CASAS
+   ------------------------------------------------------------------
+   PARA AÑADIR UNA CASA NUEVA: copia un objeto entero de este array,
+   pégalo al final, cambia `ref` (RR-08, RR-09…) y rellena los campos.
+
+   REGLAS DE LOS CAMPOS:
+   · null  → el documento escribe "REEMPLAZAR" en rojo (modo borrador).
+   · texto plano → se muestra igual en los 3 idiomas (números, "45 m²").
+   · {es:'…',en:'…',fr:'…'} → se muestra el idioma activo.
+   · fotos: array de IDs de Google Drive. La primera es la portada.
+     Para cambiar una foto solo hay que sustituir su ID.
+     El ID sale de la URL de Drive: .../file/d/ESTO_ES_EL_ID/view
+   · meses: array con los meses disponibles ['oct','nov',…] o null si
+     está por confirmar (entonces aparece en todos los filtros).
+   ================================================================== */
+
+const FOTO = ref => ref.startsWith('http')
+  ? ref                                            // URL completa (p. ej. riuraurentals.com)
+  : 'https://drive.google.com/thumbnail?id=' + ref + '&sz=w1600';   // ID de Google Drive
+
+// Los datos de las 8 casas se cargan desde propiedades.json (ver bootDatos abajo).
+let PROPIEDADES = [];
+
+
+/* ==================================================================
+   2. AJUSTES GENERALES
+   ================================================================== */
+const CONFIG = {
+  modoBorrador:false,          // ← ponlo en false cuando la ficha esté completa
+  preciosVisibles:true,       // ← ponlo en false para sustituir precios por 'Consultar'
+  whatsapp:'34688761606',
+  email:'hola@riuraurentals.com',
+  web:'riuraurentals.com'
+};
+
+const MESES = ['sep','oct','nov','dic','ene','feb','mar','abr','may','jun'];
+
+/* ==================================================================
+   3. TEXTOS EN LOS TRES IDIOMAS
+   ================================================================== */
+const I18N = {
+ es:{
+  htmlLang:'es',
+  borrador:'BORRADOR INTERNO — faltan datos por confirmar. No enviar todavía.',
+  actualizado:'Actualizado · 25·08·2026',
+  navCond:'Condiciones ↓',
+  navCondBar:'Ir a condiciones ↓',
+  docKicker:'Documento de disponibilidad',
+  docH1:'Alquiler de temporada · Costa Blanca <em>2026 – 2027</em>.',
+  docLbl1:(n)=> n===1?'Vivienda':'Viviendas',
+  docLbl2:'Temporada',
+  docLbl3:(n)=> n===1?'Zona':'Zonas',
+  docComo:'Cada tarjeta indica los meses disponibles, la estancia mínima y el precio mensual. Los suministros van aparte salvo indicación. Al final del documento están las condiciones económicas completas y la documentación que pediremos.',
+  dispoTxt:(a,b)=> 'Disponible ' + a + ' – ' + b,
+  min:'Mínimo',
+  heroKicker:'',
+  heroH1:'Casas para <em>quedarse</em>, no para pasar tres noches.',
+  heroSub:'Alquiler de temporada en Jávea y alrededores: viviendas equipadas para vivir meses, con una gestora que está a diez minutos en coche cuando hace falta.',
+  porqueKicker:'Por qué alquilar aquí fuera de temporada',
+  p1t:'El invierno se puede vivir fuera',
+  p1d:'Diciembre y enero rondan los 17-18 grados al mediodía. Se sigue comiendo en la terraza y se sigue paseando por el Arenal sin abrigo.',
+  p2t:'Estamos aquí, no en un call center',
+  p2d:'Somos una gestora local pequeña. Si se rompe la caldera un domingo, contesta alguien que conoce la casa y sabe llegar.',
+  p3t:'Preparadas para meses, no para un fin de semana',
+  p3d:'Calefacción que funciona, wifi de verdad, armarios vacíos, cocina completa y espacio para dejar tus cosas.',
+  p4t:'Trato directo y contrato claro',
+  p4d:'Hablas directamente con nosotros. Contrato de temporada por escrito, condiciones cerradas antes de firmar, sin comisión de portales.',
+  fDorm:'Dormitorios', fZona:'Zona', fMes:'Disponible en',
+  todos:'Todas', porConfirmar:'Por confirmar',
+  cuenta:n => n===1 ? '1 casa' : n + ' casas',
+  vacioT:'No hay ninguna casa con esos filtros.',
+  vacioB:'Ver todas las casas',
+  verFicha:'Ver ficha',
+  selloAlq:'Alquilada', selloRes:'Reservada',
+  consultar:'Consultar',
+  mes:'/mes',
+  fichaPrep:'Ficha en preparación',
+  bEspacio:'El espacio', bConfort:'Confort', bDia:'El día a día', bCond:'Condiciones',
+  bExtra:'Detalles', sinFotos:'Fotos pendientes',
+  dorm:'Dormitorios', banos:'Baños', capacidad:'Capacidad', m2:'Superficie', parcela:'Parcela',
+  piscina:'Piscina', calefaccion:'Calefacción', aire:'Aire acondicionado', chimenea:'Chimenea',
+  wifi:'Wifi', trabajo:'Zona de trabajo', lavadora:'Lavadora / secadora', parking:'Parking', mascotas:'Mascotas',
+  bMapa:'Ubicación aproximada', verMapa:'Abrir en el mapa',
+  desde:'Disponible desde', hasta:'Disponible hasta', minimo:'Estancia mínima',
+  maximo:'Estancia máxima',
+  maximoDef:'9 meses',
+  precioMes:'Precio al mes', suministros:'Suministros', fianza:'Fianza',
+  sDorm:['dormitorio','dormitorios'], sBano:['baño','baños'],
+  falta:'REEMPLAZAR',
+  cerrar:'Cerrar',
+  btnWa:'Escríbenos por WhatsApp', btnWaCasa:'Preguntar por esta casa', btnMail:'Escribir un email',
+  ctaNota:'Precios y disponibilidad sujetos a confirmación.',
+  waGeneral:'Hola, os escribo por el dossier de alquiler de temporada. Me gustaría más información.',
+  waCasa:(ref,n)=>'Hola, me interesa la referencia '+ref+' ('+n+') para alquiler de temporada. ¿Sigue disponible?',
+  mailAsuntoG:'Consulta — Alquiler de temporada',
+  mailAsunto:(ref,n)=>'Consulta '+ref+' — '+n,
+  mailCuerpo:(ref,n)=>'Hola,\n\nHe visto la referencia '+ref+' ('+n+') en vuestro dossier de temporada y me gustaría saber disponibilidad y condiciones.\n\nFechas aproximadas: \nNúmero de personas: \n\nGracias.',
+  cierreKicker:'Hablemos',
+  cierreH2:'Dinos las fechas y te decimos <em>qué encaja</em>.',
+  cierreP:'Si ninguna de estas casas te cuadra, probablemente tengamos otra que no está en este dossier. Escríbenos con tus fechas y lo miramos.',
+  footTag:'Gestión de alquiler vacacional y de temporada · Jávea, Costa Blanca',
+  footLegal:'Riu Rau Rentals. Precios, disponibilidad y condiciones sujetos a confirmación por escrito. Este documento tiene carácter informativo y no constituye oferta contractual. Las viviendas se ceden mediante contrato de temporada conforme a la Ley 29/1994 de Arrendamientos Urbanos.',
+  reqKicker:'Condiciones y documentación',
+  reqH2:'Cómo se firma un contrato de temporada con nosotros.',
+  reqSub:'Los tres bloques que vienen a continuación resumen lo que preguntamos y lo que se paga. Son iguales para las ocho casas. Léelos antes de escribirnos: nos ahorra a los dos una visita a una casa que no encajaría.',
+  req1t:'Por qué alquilas aquí',
+  req1i:'El alquiler de temporada tiene una condición que no siempre se conoce: no se firma solo porque dure menos de un año. Tiene que haber una razón concreta por la que estás aquí de forma temporal, y tu vivienda habitual tiene que estar en otra dirección. Estos son los motivos que encajan y el documento con el que se acreditan.',
+  req1thM:'Motivo', req1thD:'Documento que te pediremos',
+  req2t:'Documentación que te pediremos',
+  req2i:'Con estos cuatro documentos en la mano te confirmamos en 24-48 horas si podemos alquilarte y te bloqueamos las fechas. Sin esto no reservamos.',
+  req3t:'Condiciones económicas',
+  req3i:'Nuestros honorarios de gestión están destacados abajo. Debajo, en la tabla, van los otros conceptos que se pagan antes de la entrada: la primera renta, la fianza legal y la garantía adicional. Cada uno explica lo que cubre y cuándo se devuelve.',
+  req3thC:'Concepto', req3thI:'Importe', req3thN:'Notas',
+  honTit:'Nuestros honorarios de gestión',
+  honT1:'1 a 2 meses',       honP1:'<b>350 €</b> + IVA',
+  honT2:'3 a 5 meses',       honP2:'<b>50 %</b> de una mensualidad + IVA',
+  honT3:'6 a 11 meses',      honP3:'<b>Una mensualidad</b> + IVA',
+  honNota:'Se pagan a la firma. Cubren la redacción del contrato, el depósito de la fianza en la Generalitat, el alta de suministros y el check-in con nuestro equipo.',
+  req3nota:'Por transparencia: también cobramos una comisión al propietario por gestionarle la casa. Está pactada con él por escrito y aparece mencionada en tu contrato. No la pagas tú. Preferimos que lo sepas por nosotros y no leyéndolo en la letra pequeña.',
+    pTitulo:'Alquiler de temporada', pSub:'Selección de viviendas · Jávea y Costa Blanca'
+ },
+ en:{
+  htmlLang:'en',
+  borrador:'INTERNAL DRAFT — details still to be confirmed. Do not send yet.',
+  actualizado:'Updated · 25·08·2026',
+  navCond:'Terms ↓',
+  navCondBar:'Jump to terms ↓',
+  docKicker:'Availability document',
+  docH1:'Seasonal rentals · Costa Blanca <em>2026 – 2027</em>.',
+  docLbl1:(n)=> n===1?'Property':'Properties',
+  docLbl2:'Season',
+  docLbl3:(n)=> n===1?'Area':'Areas',
+  docComo:'Each card shows the months available, the minimum stay and the monthly price. Utilities are billed separately unless stated. Full financial terms and the documentation we ask for are at the end of this document.',
+  dispoTxt:(a,b)=> 'Available ' + a + ' – ' + b,
+  min:'Min',
+  heroKicker:'',
+  heroH1:'Homes to <em>stay in</em>, not to pass three nights.',
+  heroSub:'Long-season lets in Jávea and around: properties equipped for living in for months, managed by people who are ten minutes away by car when something needs fixing.',
+  porqueKicker:'Why rent here out of season',
+  p1t:'Winter is lived outdoors',
+  p1d:'December and January sit around 17-18°C at midday. You still have lunch on the terrace and still walk the Arenal without a coat.',
+  p2t:'We are here, not in a call centre',
+  p2d:'We are a small local management company. If the boiler goes on a Sunday, the person who answers knows the house and knows how to get there.',
+  p3t:'Set up for months, not a weekend',
+  p3d:'Heating that works, proper broadband, empty wardrobes, a complete kitchen and room to put your own things down.',
+  p4t:'Direct dealing, clear contract',
+  p4d:'You talk to us directly. A written seasonal-let contract, terms agreed before signing, no portal commission.',
+  fDorm:'Bedrooms', fZona:'Area', fMes:'Available in',
+  todos:'All', porConfirmar:'To be confirmed',
+  cuenta:n => n===1 ? '1 property' : n + ' properties',
+  vacioT:'No property matches those filters.',
+  vacioB:'Show all properties',
+  verFicha:'View details',
+  selloAlq:'Rented', selloRes:'On hold',
+  consultar:'On request',
+  mes:'/month',
+  fichaPrep:'Details being prepared',
+  bEspacio:'The space', bConfort:'Comfort', bDia:'Day to day', bCond:'Terms',
+  bExtra:'Details', sinFotos:'Photos to come',
+  dorm:'Bedrooms', banos:'Bathrooms', capacidad:'Sleeps', m2:'Floor area', parcela:'Plot',
+  piscina:'Pool', calefaccion:'Heating', aire:'Air conditioning', chimenea:'Fireplace',
+  wifi:'Wi-Fi', trabajo:'Work space', lavadora:'Washer / dryer', parking:'Parking', mascotas:'Pets',
+  bMapa:'Approximate location', verMapa:'Open in maps',
+  desde:'Available from', hasta:'Available until', minimo:'Minimum stay',
+  maximo:'Maximum stay',
+  maximoDef:'9 months',
+  precioMes:'Monthly price', suministros:'Utilities', fianza:'Deposit',
+  sDorm:['bedroom','bedrooms'], sBano:['bathroom','bathrooms'],
+  falta:'TO BE ADDED',
+  cerrar:'Close',
+  btnWa:'Message us on WhatsApp', btnWaCasa:'Ask about this property', btnMail:'Send an email',
+  ctaNota:'Prices and availability subject to confirmation.',
+  waGeneral:'Hello, I am writing about your seasonal rental brochure. I would like more information.',
+  waCasa:(ref,n)=>'Hello, I am interested in reference '+ref+' ('+n+') for a seasonal let. Is it still available?',
+  mailAsuntoG:'Enquiry — Seasonal rental',
+  mailAsunto:(ref,n)=>'Enquiry '+ref+' — '+n,
+  mailCuerpo:(ref,n)=>'Hello,\n\nI have seen reference '+ref+' ('+n+') in your seasonal rental brochure and would like to know about availability and terms.\n\nApproximate dates: \nNumber of people: \n\nMany thanks.',
+  cierreKicker:'Let\u2019s talk',
+  cierreH2:'Tell us your dates and we\u2019ll tell you <em>what fits</em>.',
+  cierreP:'If none of these houses works for you, we probably have another that isn\u2019t in this brochure. Send us your dates and we\u2019ll look.',
+  footTag:'Holiday and seasonal rental management · Jávea, Costa Blanca',
+  footLegal:'Riu Rau Rentals. Prices, availability and terms subject to written confirmation. This document is for information only and does not constitute a contractual offer. Properties are let under a seasonal tenancy agreement in accordance with Spanish Urban Tenancy Act 29/1994.',
+  reqKicker:'Terms and documentation',
+  reqH2:'How a seasonal contract is signed with us.',
+  reqSub:'The three blocks below sum up what we ask for and what you pay. They’re the same for all eight homes. Read them before writing to us: it saves us both a viewing on a house that wouldn’t fit.',
+  req1t:'Why you’re renting here',
+  req1i:'A seasonal let has one condition that isn’t always known: it isn’t signed just because it lasts under a year. There has to be a specific reason for you being here on a temporary basis, and your habitual home has to be at a different address. These are the reasons that fit and the document that supports each one.',
+  req1thM:'Reason', req1thD:'Document we’ll ask for',
+  req2t:'Documentation we’ll ask for',
+  req2i:'With these four documents in hand we confirm in 24-48 hours whether we can let you the home and we hold your dates. We don’t reserve without them.',
+  req3t:'Financial terms',
+  req3i:'Our management fees are highlighted below. Under the highlight, the table lists the other items you pay before moving in: the first month’s rent, the legal deposit and an additional guarantee. Each row states what it covers and when it’s returned.',
+  req3thC:'Item', req3thI:'Amount', req3thN:'Notes',
+  honTit:'Our management fees',
+  honT1:'1 to 2 months',      honP1:'<b>€350</b> + VAT',
+  honT2:'3 to 5 months',      honP2:'<b>50 %</b> of one month\u2019s rent + VAT',
+  honT3:'6 to 11 months',     honP3:'<b>One month\u2019s rent</b> + VAT',
+  honNota:'Paid on signing. Covers drafting the contract, lodging the deposit with the Generalitat, setting up utilities and check-in with our team.',
+  req3nota:'For full transparency: we also charge the owner a fee for managing the property. It’s agreed with them in writing and referred to in your contract. You don’t pay for it. We’d rather you heard it from us than found it in the small print.',
+    pTitulo:'Seasonal rentals', pSub:'Selected properties · Jávea and the Costa Blanca'
+ },
+ fr:{
+  htmlLang:'fr',
+  borrador:'BROUILLON INTERNE — informations à confirmer. Ne pas envoyer.',
+  actualizado:'Mis à jour · 25·08·2026',
+  navCond:'Conditions ↓',
+  navCondBar:'Aller aux conditions ↓',
+  docKicker:'Document de disponibilité',
+  docH1:'Location à la saison · Costa Blanca <em>2026 – 2027</em>.',
+  docLbl1:(n)=> n===1?'Logement':'Logements',
+  docLbl2:'Saison',
+  docLbl3:(n)=> n===1?'Secteur':'Secteurs',
+  docComo:'Chaque carte indique les mois disponibles, la durée minimale et le loyer mensuel. Les charges sont facturées à part, sauf mention contraire. Les conditions financières complètes et les documents à fournir se trouvent à la fin du document.',
+  dispoTxt:(a,b)=> 'Disponible ' + a + ' – ' + b,
+  min:'Min',
+  heroKicker:'',
+  heroH1:'Des maisons pour <em>rester</em>, pas pour trois nuits.',
+  heroSub:'Location à la saison à Jávea et alentours : des logements équipés pour y vivre plusieurs mois, gérés par une équipe qui est à dix minutes en voiture quand il le faut.',
+  porqueKicker:'Pourquoi louer ici hors saison',
+  p1t:'L\u2019hiver se vit dehors',
+  p1d:'Décembre et janvier tournent autour de 17-18°C à midi. On déjeune encore en terrasse et on marche sur l\u2019Arenal sans manteau.',
+  p2t:'Nous sommes ici, pas dans un centre d\u2019appels',
+  p2d:'Nous sommes une petite agence locale. Si la chaudière lâche un dimanche, la personne qui répond connaît la maison et sait s\u2019y rendre.',
+  p3t:'Prêtes pour des mois, pas pour un week-end',
+  p3d:'Un chauffage qui fonctionne, une vraie fibre, des armoires vides, une cuisine complète et de la place pour poser vos affaires.',
+  p4t:'Relation directe, contrat clair',
+  p4d:'Vous échangez directement avec nous. Contrat de saison écrit, conditions fixées avant signature, sans commission de portail.',
+  fDorm:'Chambres', fZona:'Secteur', fMes:'Disponible en',
+  todos:'Toutes', porConfirmar:'À confirmer',
+  cuenta:n => n===1 ? '1 logement' : n + ' logements',
+  vacioT:'Aucun logement ne correspond à ces filtres.',
+  vacioB:'Voir tous les logements',
+  verFicha:'Voir la fiche',
+  selloAlq:'Loué', selloRes:'Réservé',
+  consultar:'Sur demande',
+  mes:'/mois',
+  fichaPrep:'Fiche en préparation',
+  bEspacio:'L\u2019espace', bConfort:'Confort', bDia:'Au quotidien', bCond:'Conditions',
+  bExtra:'Détails', sinFotos:'Photos à venir',
+  dorm:'Chambres', banos:'Salles de bains', capacidad:'Couchages', m2:'Surface', parcela:'Terrain',
+  piscina:'Piscine', calefaccion:'Chauffage', aire:'Climatisation', chimenea:'Cheminée',
+  wifi:'Wi-Fi', trabajo:'Espace de travail', lavadora:'Lave-linge / sèche-linge', parking:'Stationnement', mascotas:'Animaux',
+  bMapa:'Localisation approximative', verMapa:'Ouvrir dans le plan',
+  desde:'Disponible à partir du', hasta:'Disponible jusqu\u2019au', minimo:'Séjour minimum',
+  maximo:'Séjour maximum',
+  maximoDef:'9 mois',
+  precioMes:'Prix mensuel', suministros:'Charges', fianza:'Dépôt de garantie',
+  sDorm:['chambre','chambres'], sBano:['salle de bains','salles de bains'],
+  falta:'À COMPLÉTER',
+  cerrar:'Fermer',
+  btnWa:'Écrivez-nous sur WhatsApp', btnWaCasa:'Demander pour ce logement', btnMail:'Envoyer un e-mail',
+  ctaNota:'Prix et disponibilités sous réserve de confirmation.',
+  waGeneral:'Bonjour, je vous écris au sujet de votre dossier de location à la saison. Je souhaiterais plus d\u2019informations.',
+  waCasa:(ref,n)=>'Bonjour, la référence '+ref+' ('+n+') m\u2019intéresse pour une location à la saison. Est-elle toujours disponible ?',
+  mailAsuntoG:'Demande — Location à la saison',
+  mailAsunto:(ref,n)=>'Demande '+ref+' — '+n,
+  mailCuerpo:(ref,n)=>'Bonjour,\n\nJ\u2019ai vu la référence '+ref+' ('+n+') dans votre dossier de location à la saison et je souhaiterais connaître les disponibilités et les conditions.\n\nDates approximatives : \nNombre de personnes : \n\nMerci d\u2019avance.',
+  cierreKicker:'Parlons-en',
+  cierreH2:'Donnez-nous vos dates, nous vous dirons <em>ce qui convient</em>.',
+  cierreP:'Si aucune de ces maisons ne vous convient, nous en avons probablement une autre qui ne figure pas dans ce dossier. Écrivez-nous avec vos dates.',
+  footTag:'Gestion de locations saisonnières et à la saison · Jávea, Costa Blanca',
+  footLegal:'Riu Rau Rentals. Prix, disponibilités et conditions sous réserve de confirmation écrite. Ce document est purement informatif et ne constitue pas une offre contractuelle. Les logements sont loués par contrat de saison conformément à la loi espagnole 29/1994 sur les baux urbains.',
+  reqKicker:'Conditions et documents',
+  reqH2:'Comment se signe un contrat à la saison chez nous.',
+  reqSub:'Les trois blocs qui suivent résument ce que nous demandons et ce que vous payez. Ils sont identiques pour les huit logements. Lisez-les avant de nous écrire : cela nous évite à tous les deux une visite sur un logement qui ne conviendrait pas.',
+  req1t:'Pourquoi vous louez ici',
+  req1i:'La location à la saison a une condition que l’on ne connaît pas toujours : elle ne se signe pas au seul motif qu’elle dure moins d’un an. Il faut une raison concrète justifiant votre présence temporaire, et votre résidence habituelle doit se trouver à une autre adresse. Voici les motifs qui conviennent et le document qui les justifie.',
+  req1thM:'Motif', req1thD:'Document à fournir',
+  req2t:'Documents à nous fournir',
+  req2i:'Avec ces quatre documents en main, nous vous confirmons en 24-48 heures si nous pouvons vous louer et nous bloquons vos dates. Sans cela, nous ne réservons pas.',
+  req3t:'Conditions financières',
+  req3i:'Nos honoraires de gestion sont mis en avant ci-dessous. Sous ce bloc, le tableau reprend les autres postes à régler avant l’entrée : le premier mois de loyer, le dépôt légal et la garantie complémentaire. Chaque ligne indique ce que le poste couvre et quand il vous est restitué.',
+  req3thC:'Poste', req3thI:'Montant', req3thN:'Notes',
+  honTit:'Nos honoraires de gestion',
+  honT1:'1 à 2 mois',         honP1:'<b>350 €</b> + TVA',
+  honT2:'3 à 5 mois',         honP2:'<b>50 %</b> d\u2019un mois de loyer + TVA',
+  honT3:'6 à 11 mois',        honP3:'<b>Un mois de loyer</b> + TVA',
+  honNota:'Réglés à la signature. Couvrent la rédaction du contrat, le dépôt de garantie auprès de la Generalitat, la mise en service des compteurs et le check-in avec notre équipe.',
+  req3nota:'Par souci de transparence : nous percevons également une commission auprès du propriétaire pour la gestion du logement. Elle est convenue avec lui par écrit et mentionnée dans votre contrat. Vous ne la payez pas. Nous préférons vous le dire nous-mêmes plutôt que vous le laissiez découvrir dans les clauses.',
+    pTitulo:'Location à la saison', pSub:'Sélection de logements · Jávea et Costa Blanca'
+ }
+};
+
+const MESES_TXT = {
+  es:{sep:'sep',oct:'oct',nov:'nov',dic:'dic',ene:'ene',feb:'feb',mar:'mar',abr:'abr',may:'may',jun:'jun'},
+  en:{sep:'Sep',oct:'Oct',nov:'Nov',dic:'Dec',ene:'Jan',feb:'Feb',mar:'Mar',abr:'Apr',may:'May',jun:'Jun'},
+  fr:{sep:'sep',oct:'oct',nov:'nov',dic:'déc',ene:'jan',feb:'fév',mar:'mar',abr:'avr',may:'mai',jun:'juin'}
+};
+
+
+/* ==================================================================
+   5. REQUISITOS PARA EL INQUILINO
+   ------------------------------------------------------------------
+   PARA AÑADIR/QUITAR UN MOTIVO: copia una fila entera del array
+   REQUISITOS.motivos y edita `motivo` y `doc`.
+
+   HONORARIOS (CAMBIO 20·08·2026):
+   1-2 meses = 350 € + IVA (antes 300 € + IVA). Está dentro de la fila
+   "Honorarios de gestión" del array REQUISITOS.economico.
+   ================================================================== */
+const REQUISITOS = {
+  motivos: [
+    { motivo:{es:'Trabajo o desplazamiento profesional temporal',en:'Work or temporary professional posting',fr:'Travail ou mission professionnelle temporaire'},
+      doc:{es:'Carta de la empresa con fechas, contrato de obra y servicio, o alta de autónomo con proyecto en la zona',en:'Letter from your employer with dates, a temporary contract, or self-employed registration for a project in the area',fr:'Lettre de l\u2019employeur avec dates, contrat temporaire ou inscription d\u2019indépendant pour un projet dans la région'} },
+    { motivo:{es:'Estudios o formación',en:'Studies or training',fr:'Études ou formation'},
+      doc:{es:'Matrícula del centro con el periodo lectivo',en:'School or university enrolment showing the term dates',fr:'Inscription au centre avec la période concernée'} },
+    { motivo:{es:'Obras o siniestro en tu vivienda habitual',en:'Building work or damage at your habitual home',fr:'Travaux ou sinistre dans votre résidence habituelle'},
+      doc:{es:'Presupuesto de obra, parte del seguro o licencia municipal',en:'Building quote, insurance report or municipal permit',fr:'Devis de travaux, déclaration d\u2019assurance ou permis municipal'} },
+    { motivo:{es:'Tratamiento médico o acompañamiento familiar',en:'Medical treatment or family care',fr:'Traitement médical ou accompagnement familial'},
+      doc:{es:'Justificante del centro sanitario (basta el documento de citas, sin diagnóstico)',en:'A document from the medical centre (the appointment schedule is enough, no diagnosis needed)',fr:'Justificatif du centre de soins (le calendrier de rendez-vous suffit, sans diagnostic)'} },
+    { motivo:{es:'Invernada o segunda residencia por descanso',en:'Wintering or a longer break away from home',fr:'Hivernage ou séjour prolongé de repos'},
+      doc:{es:'Prueba de tu domicilio habitual en origen: recibo de suministros, contrato de alquiler o escritura de tu vivienda',en:'Proof of your habitual home in your country: utility bill, tenancy agreement or title deeds',fr:'Preuve de votre résidence habituelle d\u2019origine : facture de services, contrat de bail ou titre de propriété'} },
+    { motivo:{es:'Proceso de compra o mudanza en curso',en:'Property purchase or move in progress',fr:'Achat immobilier ou déménagement en cours'},
+      doc:{es:'Contrato de arras, nota simple del Registro o justificante de la venta de tu vivienda anterior',en:'Deposit contract, land registry note or proof of sale of your previous home',fr:'Contrat de réservation, extrait du registre foncier ou justificatif de la vente de votre précédent logement'} }
+  ],
+
+  documentos: [
+    { t:{es:'Documento de identidad de todos los adultos',en:'ID for every adult in the household',fr:'Pièce d\u2019identité de chaque adulte du foyer'},
+      d:{es:'DNI, NIE o pasaporte, por ambas caras. Para los menores, libro de familia o pasaporte.',en:'National ID card, NIE or passport, both sides. For minors, family record book or passport.',fr:'Carte d\u2019identité, NIE ou passeport, recto et verso. Pour les mineurs, livret de famille ou passeport.'} },
+    { t:{es:'Justificante del motivo de la estancia',en:'Proof of the reason for your stay',fr:'Justificatif du motif du séjour'},
+      d:{es:'Uno de los documentos del bloque anterior, según por qué te mudas. Sin este documento no se firma contrato de temporada.',en:'One of the documents listed above, depending on your reason for coming. Without this document, no seasonal contract is signed.',fr:'L\u2019un des documents ci-dessus, selon votre motif. Sans ce document, aucun contrat à la saison n\u2019est signé.'} },
+    { t:{es:'Prueba de tu vivienda habitual en otra dirección',en:'Proof of your habitual home at another address',fr:'Preuve de votre résidence habituelle à une autre adresse'},
+      d:{es:'Recibo de suministros a tu nombre, contrato de alquiler, escritura o certificado de empadronamiento. Es la prueba complementaria de que esta no es tu residencia permanente.',en:'A utility bill in your name, a tenancy agreement, title deeds or a municipal registration certificate. It complements the reason above and shows this isn\u2019t your permanent home.',fr:'Facture de services à votre nom, contrat de bail, titre de propriété ou certificat d\u2019inscription municipale. Elle complète le motif et prouve que ce logement n\u2019est pas votre résidence permanente.'} },
+    { t:{es:'Acreditación de ingresos',en:'Proof of income',fr:'Justificatifs de revenus'},
+      d:{es:'Los tres últimos meses de nómina si eres asalariado; los modelos 130/303 y la última declaración de la renta si eres autónomo; el certificado de la pensión si estás jubilado; extractos bancarios de 3 a 6 meses si eres extranjero no residente. Nuestro criterio es que tus ingresos netos mensuales sean, al menos, tres veces la renta de la casa.',en:'The last three months\u2019 payslips if you\u2019re employed; Spanish quarterly filings and your last tax return if you\u2019re self-employed; a pension certificate if you\u2019re retired; three to six months of bank statements if you\u2019re a non-resident. Our threshold is that your net monthly income should be at least three times the rent.',fr:'Les trois derniers bulletins de salaire si vous êtes salarié ; les déclarations trimestrielles espagnoles et le dernier avis d\u2019imposition si vous êtes indépendant ; le certificat de pension si vous êtes retraité ; trois à six mois de relevés bancaires si vous êtes non-résident. Notre critère : des revenus nets mensuels au moins trois fois supérieurs au loyer.'} }
+  ],
+
+  economico: [
+    { c:{es:'Renta mensual',en:'Monthly rent',fr:'Loyer mensuel'},
+      i:{es:'La de la casa que reserves',en:'The price of the home you book',fr:'Le prix du logement réservé'},
+      n:{es:'La primera mensualidad se paga antes de la entrada. Las siguientes, del 1 al 5 de cada mes.',en:'The first month is paid before you move in. Subsequent months are due between the 1st and the 5th.',fr:'Le premier mois est réglé avant l\u2019entrée dans les lieux. Les mois suivants, entre le 1er et le 5.'} },
+    { c:{es:'Fianza legal',en:'Legal deposit',fr:'Dépôt de garantie légal'},
+      i:{es:'2 mensualidades',en:'2 months\u2019 rent',fr:'2 mois de loyer'},
+      n:{es:'La deposita Riu Rau Rentals en la Generalitat Valenciana, conforme al artículo 36 de la Ley de Arrendamientos Urbanos. Se te devuelve al final del contrato en el plazo legal de un mes desde la entrega de llaves.',en:'Riu Rau Rentals lodges it with the Generalitat Valenciana under article 36 of the Spanish tenancy act. It is returned at the end of the contract within the legal one-month window from the handover of keys.',fr:'Riu Rau Rentals le dépose auprès de la Generalitat Valenciana, conformément à l\u2019article 36 de la loi espagnole sur les baux urbains. Il vous est restitué à la fin du contrat dans le délai légal d\u2019un mois après la remise des clés.'} },
+    { c:{es:'Garantía adicional',en:'Additional guarantee',fr:'Garantie complémentaire'},
+      i:{es:'De 0 a 2 mensualidades según perfil · +300 € si hay mascotas autorizadas',en:'0 to 2 months\u2019 rent depending on your profile · +€300 for authorised pets',fr:'De 0 à 2 mois de loyer selon le profil · +300 € en cas d\u2019animaux autorisés'},
+      n:{es:'La retenemos nosotros. Cubre desperfectos y, cuando aplica, el consumo de suministros que exceda del tope pactado. Se devuelve en 48 horas desde la salida, deducido lo que corresponda.',en:'We hold this ourselves. It covers any damage and, where relevant, utility use above the agreed cap. Returned within 48 hours of check-out, less any deductions.',fr:'Nous la conservons. Elle couvre les dégâts et, le cas échéant, la consommation dépassant le plafond convenu. Restituée sous 48 heures après le départ, moins les éventuelles déductions.'} },
+    { c:{es:'Suministros',en:'Utilities',fr:'Charges'},
+      i:{es:'Según duración',en:'Depending on length of stay',fr:'Selon la durée du séjour'},
+      n:{es:'1-2 meses: incluidos en la renta con un tope mensual pactado. 3-5 meses: incluidos con tope, o lectura de contadores al inicio y al final. 6-11 meses: a tu cargo, con lectura de contadores. En todos los casos, foto firmada de las lecturas de agua y luz el día de entrada y el de salida.',en:'1-2 months: included in the rent with an agreed monthly cap. 3-5 months: included with a cap, or meter readings at the start and end. 6-11 months: on your account, with meter readings. In every case, signed photos of the water and electricity meters on entry and exit.',fr:'1-2 mois : compris dans le loyer avec un plafond mensuel convenu. 3-5 mois : compris avec plafond, ou relevé des compteurs à l\u2019entrée et à la sortie. 6-11 mois : à votre charge, avec relevé des compteurs. Dans tous les cas, photos signées des compteurs d\u2019eau et d\u2019électricité à l\u2019entrée et au départ.'} }
+  ]
+};
+
+// Pinta las tres tablas/listas de la sección de requisitos.
+// Se llama en render() y cambia con el idioma.
+function pintarRequisitos(){
+  const trM = REQUISITOS.motivos.map(m =>
+    '<tr><td>'+esc(val(m.motivo))+'</td><td>'+esc(val(m.doc))+'</td></tr>').join('');
+  const li  = REQUISITOS.documentos.map(d =>
+    '<li><b>'+esc(val(d.t))+'</b>'+esc(val(d.d))+'</li>').join('');
+  const trE = REQUISITOS.economico.map(e =>
+    '<tr><td>'+esc(val(e.c))+'</td><td>'+esc(val(e.i))+'</td><td>'+esc(val(e.n))+'</td></tr>').join('');
+  const nM = document.querySelector('#tblMotivos'); if(nM) nM.innerHTML = trM;
+  const nL = document.querySelector('#listaDocs');  if(nL) nL.innerHTML = li;
+  const nE = document.querySelector('#tblEcon');    if(nE) nE.innerHTML = trE;
+}
+
+
+/* ==================================================================
+   4. LÓGICA
+   ================================================================== */
+let LANG = 'es';
+let filtros = {dorm:'*'};
+let abierta = null, foto = 0, ultimoFoco = null;
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const T = () => I18N[LANG];
+
+function detectarIdioma(){
+  const q = new URLSearchParams(location.search).get('lang');
+  if(q && I18N[q]) return q;
+  const n = (navigator.language||'es').slice(0,2).toLowerCase();
+  return I18N[n] ? n : 'es';
+}
+
+// Devuelve el valor traducido o el marcador de "falta dato"
+function val(v){
+  if(v===null || v===undefined || v==='') return null;
+  if(typeof v === 'object') return v[LANG] || v.es;
+  return String(v);
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function waLink(txt){ return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(txt); }
+function mailLink(asunto,cuerpo){
+  return 'mailto:'+CONFIG.email+'?subject='+encodeURIComponent(asunto)+
+         (cuerpo?'&body='+encodeURIComponent(cuerpo):'');
+}
+
+/* ---------- render textos estáticos ---------- */
+function pintarEstaticos(){
+  const t = T();
+  document.documentElement.lang = t.htmlLang;
+  $$('[data-i]').forEach(el=>{
+    const k = el.getAttribute('data-i');
+    const v = t[k];
+    if(typeof v !== 'string') return;
+    if(el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  $('#borrador').hidden = !CONFIG.modoBorrador;
+  $('#borrador').textContent = t.borrador;
+  document.body.classList.toggle('draft', CONFIG.modoBorrador);
+
+  const _elimGrid = [1,2,3,4].map(i=>
+    '<div class="pt"><b>0'+i+'</b><h3>'+esc(t['p'+i+'t'])+'</h3><p>'+esc(t['p'+i+'d'])+'</p></div>'
+  ).join('');
+
+  $('#ctaWa').href = waLink(t.waGeneral);
+  $('#ctaMail').href = mailLink(t.mailAsuntoG,'');
+  $$('#langs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===LANG));
+}
+
+/* ---------- filtros ---------- */
+function zonasUnicas(){
+  const z = [];
+  PROPIEDADES.forEach(p=>{ const k = p.zonaFiltro || '__pc'; if(!z.includes(k)) z.push(k); });
+  return z;
+}
+function pintarFiltros(){
+  const t = T();
+  const chip = (grupo,valor,texto,activo) =>
+    '<button class="chip" data-g="'+grupo+'" data-v="'+esc(valor)+'" aria-pressed="'+activo+'">'+esc(texto)+'</button>';
+
+  $('#fDorm').innerHTML = [chip('dorm','*',t.todos,filtros.dorm==='*')]
+    .concat(['1','2','3','4+'].map(v=>chip('dorm',v,v,filtros.dorm===v))).join('');
+}
+function pasa(p){
+  if(filtros.dorm!=='*'){
+    if(p.dorm===null) return false;
+    const n = Number(p.dorm);
+    if(filtros.dorm==='4+'){ if(!(n>=4)) return false; }
+    else if(n !== Number(filtros.dorm)) return false;
+  }
+  return true;
+}
+
+/* ---------- tarjetas ---------- */
+function regleta(p){
+  return '<div><div class="regleta">'+MESES.map(m=>{
+      if(!Array.isArray(p.meses)) return '<i class="na"></i>';
+      return '<i class="'+(p.meses.includes(m)?'on':'')+'"></i>';
+    }).join('')+'</div><div class="regleta-leyenda"><span>'+
+    esc(MESES_TXT[LANG][MESES[0]])+'</span><span>'+
+    esc(MESES_TXT[LANG][MESES[MESES.length-1]])+'</span></div></div>';
+}
+function specsLinea(p){
+  const t = T();
+  const trozos = [];
+  if(p.dorm!==null) trozos.push(p.dorm+' '+t.sDorm[p.dorm===1?0:1]);
+  if(p.banos!==null) trozos.push(p.banos+' '+t.sBano[p.banos===1?0:1]);
+  if(p.capacidad!==null){
+    const c = typeof p.capacidad==='object' ? val(p.capacidad) : p.capacidad;
+    trozos.push(t.capacidad.toLowerCase()+' '+c);
+  }
+  return trozos.length ? esc(trozos.join(' · ')) : '<span class="falta">'+esc(t.fichaPrep)+'</span>';
+}
+
+// Línea de disponibilidad rápida: meses disponibles + estancia mínima.
+// Es el dato que ahorra preguntas: "¿está disponible todo el año?", "¿cuántos meses mínimo?".
+function dispoLinea(p){
+  const t = T(), M = MESES_TXT[LANG];
+  if(!p.meses || !p.meses.length) return '';
+  const primero = M[p.meses[0]], ultimo = M[p.meses[p.meses.length-1]];
+  const rango = t.dispoTxt(primero, ultimo);
+  const min = val(p.minimo);
+  return '<p class="card-disp">'+esc(rango)+'</p>' +
+    (min ? '<span class="card-min">'+esc(t.min)+' <b>'+esc(min)+'</b></span>' : '');
+}
+function precioTxt(p){
+  const t = T();
+  if(!CONFIG.preciosVisibles || p.precioMes===null) return esc(t.consultar);
+  return esc(val(p.precioMes))+'<small>'+esc(t.mes)+'</small>';
+}
+function pintarGrid(){
+  const t = T();
+  const lista = PROPIEDADES.filter(pasa);
+  $('#fcount').textContent = t.cuenta(lista.length);
+  if(!lista.length){
+    $('#grid').innerHTML = '<div class="vacio"><p>'+esc(t.vacioT)+'</p>'+
+      '<button class="chip" id="reset">'+esc(t.vacioB)+'</button></div>';
+    $('#reset').onclick = ()=>{ filtros={dorm:'*'}; pintarFiltros(); pintarGrid(); };
+    return;
+  }
+  $('#grid').innerHTML = lista.map(p=>
+    '<button class="card" data-ref="'+p.ref+'" data-estado="'+esc(p.estado||'disponible')+'">'+
+      (p.estado==='alquilada' ? '<span class="sello alquilada">'+esc(t.selloAlq)+'</span>' : (p.estado==='reservada' ? '<span class="sello reservada">'+esc(t.selloRes)+'</span>' : ''))+
+      '<div class="card-foto">'+
+        (p.fotos.length
+          ? '<img loading="lazy" src="'+FOTO(p.fotos[0])+'" alt="'+esc(val(p.alt)||p.nombre)+'">'
+          : '<span class="sinfoto">'+esc(t.sinFotos)+'</span>')+
+        '<span class="ref">'+esc(p.ref)+'</span></div>'+
+      '<p class="card-zona">'+esc(val(p.zona))+'</p>'+
+      '<h3>'+esc(p.nombre)+'</h3>'+
+      dispoLinea(p)+
+      '<p class="card-specs">'+specsLinea(p)+'</p>'+
+      '<div class="card-pie"><span class="card-precio">'+precioTxt(p)+'</span>'+
+      '<span class="card-ver">'+esc(t.verFicha)+' →</span></div>'+
+    '</button>'
+  ).join('');
+  $$('.card').forEach(c=>c.onclick=()=>abrir(c.dataset.ref,c));
+}
+
+/* ---------- ficha técnica ---------- */
+// Solo se pintan las filas con dato. Si el bloque se queda vacío, no aparece.
+function bloque(titulo, filas){
+  const vivas = filas.filter(f => f[1] !== null && f[1] !== undefined && f[1] !== '');
+  if(!vivas.length) return '';
+  return '<div class="fbloque"><h4>'+esc(titulo)+'</h4><dl style="margin:0">'+
+    vivas.map(f=>'<div class="frow"><dt>'+esc(f[0])+'</dt><dd>'+f[1]+'</dd></div>').join('')+
+    '</dl></div>';
+}
+// Devuelve el valor traducido escapado, o null si no hay dato (la fila desaparece).
+function dato(v){ const s = val(v); return s ? esc(s) : null; }
+// Bloque destacado con ventana + mínimo + máximo, más leíble que 3 filas dt/dd.
+function estanciaHTML(p){
+  const t = T();
+  const desde = val(p.desde), hasta = val(p.hasta);
+  const min = val(p.minimo);
+  const max = val(p.maximo) || t.maximoDef;
+  const ventana = (desde && hasta) ? esc(desde)+' — '+esc(hasta) : (desde? esc(desde):'—');
+  return '<dl class="estancia">'+
+    '<div><dt>'+esc(t.desde)+' / '+esc(t.hasta)+'</dt><dd>'+ventana+'</dd></div>'+
+    '<div><dt>'+esc(t.minimo)+'</dt><dd><em>'+esc(min||'—')+'</em></dd></div>'+
+    '<div><dt>'+esc(t.maximo)+'</dt><dd><em>'+esc(max)+'</em></dd></div>'+
+  '</dl>';
+}
+
+function fichaHTML(p){
+  const t = T();
+  const precio = (CONFIG.preciosVisibles && p.precioMes)
+    ? esc(val(p.precioMes))+' '+esc(t.mes) : esc(t.consultar);
+  return [
+    bloque(t.bEspacio,[[t.dorm,p.dorm||null],[t.banos,p.banos||null],[t.capacidad,dato(p.capacidad)],[t.m2,dato(p.m2)]]),
+    bloque(t.bConfort,[[t.piscina,dato(p.piscina)],[t.calefaccion,dato(p.calefaccion)],[t.aire,dato(p.aire)],[t.chimenea,dato(p.chimenea)]]),
+    bloque(t.bDia,[[t.wifi,dato(p.wifi)],[t.trabajo,dato(p.trabajo)],[t.lavadora,dato(p.lavadora)],[t.parking,dato(p.parking)],[t.mascotas,dato(p.mascotas)]]),
+    bloque(t.bCond,[[t.precioMes,precio],[t.suministros,dato(p.suministros)],[t.fianza,dato(p.fianza)]]),
+    (val(p.extra) ? '<div class="fbloque" style="grid-column:1/-1"><h4>'+esc(t.bExtra)+'</h4>'+
+        '<p style="margin:0;font-size:.86rem;color:var(--tinta-2)">'+esc(val(p.extra))+'</p></div>' : '')
+  ].join('');
+}
+
+// Mapa de zona (no de portal): OpenStreetMap, sin clave ni scripts externos.
+function mapaHTML(p){
+  if(!p.mapa) return '';
+  const t = T(), d = 0.011, {lat,lon} = p.mapa;
+  const bbox = (lon-d)+','+(lat-d)+','+(lon+d)+','+(lat+d);
+  return '<div class="mapa">'+
+    '<div class="mapa-cab"><span class="kicker">'+esc(t.bMapa)+'</span>'+
+      '<a class="mapa-link" href="https://www.openstreetmap.org/?mlat='+lat+'&amp;mlon='+lon+'#map=15/'+lat+'/'+lon+'" target="_blank" rel="noopener">'+esc(t.verMapa)+' ↗</a></div>'+
+    '<iframe loading="lazy" title="'+esc(t.bMapa)+' — '+esc(val(p.zona))+'" '+
+      'src="https://www.openstreetmap.org/export/embed.html?bbox='+bbox+'&amp;layer=mapnik&amp;marker='+lat+','+lon+'"></iframe>'+
+  '</div>';
+}
+
+/* ---------- modal ---------- */
+function abrir(ref, origen){
+  const p = PROPIEDADES.find(x=>x.ref===ref);
+  if(!p) return;
+  abierta = p; foto = 0; ultimoFoco = origen || null;
+  const t = T();
+  $('#mRef').textContent = p.ref;
+  $('#mZona').textContent = val(p.zona);
+  $('#mTitulo').textContent = p.nombre;
+  $('#mDesc').textContent = val(p.desc);
+  $('#mEstancia').innerHTML = estanciaHTML(p);
+  $('#mMapa').innerHTML = mapaHTML(p);
+  $('#mFicha').innerHTML = fichaHTML(p);
+  $('#mWa').href = waLink(t.waCasa(p.ref,p.nombre));
+  $('#mMail').href = mailLink(t.mailAsunto(p.ref,p.nombre), t.mailCuerpo(p.ref,p.nombre));
+
+  const gal = $('#mGal');
+  gal.querySelectorAll('img').forEach(i=>i.remove());
+  const ancla = $('#gPrev');            // las fotos van SIEMPRE antes de las flechas
+  p.fotos.forEach((id,i)=>{
+    const im = document.createElement('img');
+    im.src = FOTO(id); im.loading = i===0?'eager':'lazy';
+    im.alt = (val(p.alt)||p.nombre)+' — '+(i+1);
+    if(i===0) im.className='act';
+    gal.insertBefore(im, ancla);        // insertar en orden, no invertido
+  });
+  gal.querySelector('.sinfoto')?.remove();
+  if(!p.fotos.length){
+    const ph=document.createElement('span'); ph.className='sinfoto'; ph.textContent=t.sinFotos;
+    gal.insertBefore(ph, ancla);
+  }
+  contador();
+  $('#modal').setAttribute('open','');
+  document.body.style.overflow='hidden';
+  $('.cerrar').focus();
+}
+function cerrar(){
+  $('#modal').removeAttribute('open');
+  document.body.style.overflow='';
+  if(ultimoFoco) ultimoFoco.focus();
+  abierta = null;
+}
+function contador(){
+  if(!abierta) return;
+  const hay = abierta.fotos.length > 0;
+  $('#gCont').style.display = hay?'':'none';
+  $('#gPrev').style.display = hay?'':'none';
+  $('#gNext').style.display = hay?'':'none';
+  if(!hay) return;
+  $('#gCont').textContent = (foto+1)+' / '+abierta.fotos.length;
+  const ims = Array.from($('#mGal').querySelectorAll('img'));
+  ims.forEach((im,i)=>im.classList.toggle('act', i===foto));
+}
+function mover(d){
+  if(!abierta || !abierta.fotos.length) return;
+  foto = (foto + d + abierta.fotos.length) % abierta.fotos.length;
+  contador();
+}
+
+/* ---------- versión imprimible ---------- */
+function pintarPrint(){
+  const t = T();
+  $('#print').innerHTML =
+    '<div class="p-port"><h1>'+esc(t.pTitulo)+'</h1><div class="p-ref">'+esc(t.pSub)+'</div></div>'+
+    PROPIEDADES.map(p=>
+      '<section class="p-casa">'+
+        (p.fotos.length ? '<img src="'+FOTO(p.fotos[0])+'" alt="'+esc(val(p.alt)||p.nombre)+'">' : '')+
+        '<div class="p-ref">'+esc(p.ref)+' · '+esc(val(p.zona))+'</div>'+
+        '<h2>'+esc(p.nombre)+'</h2>'+
+        '<p class="p-desc">'+esc(val(p.desc))+'</p>'+
+        estanciaHTML(p)+
+        '<div class="p-tabla">'+fichaHTML(p)+'</div>'+
+        '<div class="p-pie">Riu Rau Rentals · +34 688 76 16 06 · '+CONFIG.email+' · '+CONFIG.web+' — '+esc(p.ref)+'</div>'+
+      '</section>').join('');
+}
+
+/* ---------- arranque ---------- */
+function render(){ pintarEstaticos(); pintarFiltros(); pintarGrid(); pintarRequisitos(); pintarPrint(); if(abierta) abrir(abierta.ref, ultimoFoco); }
+
+document.addEventListener('click', e=>{
+  const chip = e.target.closest('.chip[data-g]');
+  if(chip){ filtros[chip.dataset.g] = chip.dataset.v; pintarFiltros(); pintarGrid(); return; }
+  if(e.target.closest('[data-cerrar]')) cerrar();
+  const lb = e.target.closest('#langs button');
+  if(lb){ LANG = lb.dataset.lang; render(); }
+});
+$('#gPrev').onclick = e=>{ e.stopPropagation(); mover(-1); };
+$('#gNext').onclick = e=>{ e.stopPropagation(); mover(1); };
+document.addEventListener('keydown', e=>{
+  if(!$('#modal').hasAttribute('open')) return;
+  if(e.key==='Escape') cerrar();
+  if(e.key==='ArrowLeft') mover(-1);
+  if(e.key==='ArrowRight') mover(1);
+});
+// swipe en móvil
+let tx=0, ty=0;
+$('#mGal').addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
+$('#mGal').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)) mover(dx<0?1:-1);
+},{passive:true});
+
+LANG = detectarIdioma();
+
+// ============================================================
+// CARGA DE DATOS EN VIVO
+// Los datos viven en propiedades.json (mismo directorio).
+// Cambiando ese archivo, la web se actualiza para todos los que la abran.
+// ============================================================
+async function bootDatos(){
+  const errBox = () => {
+    const b = document.body;
+    b.innerHTML = '<div style="max-width:560px;margin:8rem auto;padding:2rem;font-family:system-ui;color:#20201E">' +
+      '<h1 style="font-family:Playfair Display,serif;font-weight:400;font-size:1.5rem">No se pudieron cargar los datos</h1>' +
+      '<p style="color:#5B5749;line-height:1.6">Este documento necesita cargar <code>propiedades.json</code> desde el mismo servidor. ' +
+      'Si acabas de abrirlo desde tu ordenador, súbelo primero a GitHub Pages (o al hosting) y ábrelo desde ahí.</p>' +
+      '<p style="color:#5B5749;margin-top:1.5rem;font-size:.9rem">Si el problema persiste, avisa a Alex.</p></div>';
+  };
+  try {
+    // Cache-buster con la fecha para forzar recarga si el JSON cambió
+    const r = await fetch('propiedades.json?v=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const doc = await r.json();
+    PROPIEDADES = (doc.propiedades || []).filter(p => p.estado !== 'oculta');
+    // Sobrescribir fecha "actualizado" desde el JSON (fuente única de verdad)
+    if(doc.actualizado){
+      const fecha = doc.actualizado.replace(/-/g, '·');
+      for(const lang of ['es','en','fr']){
+        const label = {es:'Actualizado', en:'Updated', fr:'Mis à jour'}[lang];
+        I18N[lang].actualizado = label + ' · ' + fecha;
+      }
+    }
+    render();
+  } catch(e){
+    console.error('Error cargando propiedades.json:', e);
+    errBox();
+  }
+}
+bootDatos();
+
+</script>
+</body>
+</html>
